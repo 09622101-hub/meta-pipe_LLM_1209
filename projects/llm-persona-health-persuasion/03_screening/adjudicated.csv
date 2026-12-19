@@ -1,0 +1,31 @@
+record_id,source,study_label,identifier,domain_prelim,simulation_type_prelim,reviewer_A,reviewer_B,adjudicated_status,primary_exclusion_code,adjudication_rationale,date
+W01,web,Sheeran et al. 2024,DOI:10.1001/jamapediatrics.2024.0274,health,calibrated,include,include,included,,Core health calibrated-prediction precedent; code separately from persona.,2026-12-20
+W02,web,Han et al. 2026,arXiv:2602.19403,health,persona,include,include,included,,"PME outcome; accuracy extractable, r NR in abstract checked.",2026-12-20
+W03,web,Xu et al. 2026,DOI:10.1038/s44482-026-00026-6,health,persona,include,include,included,,Screening-form criterion 4 lists choice; persona variants vs human survey.,2026-12-20
+W04,web,Khaokaew et al. 2025,arXiv:2504.08260,health,persona,include,include,included,,Behaviour-intention outcome; numeric metric NR in abstract checked.,2026-12-20
+W05,web,Marciaga et al. 2026,arXiv:2606.21820,health,persona,exclude,maybe,excluded_TA,E4,"Adjudicated E4 at pilot: attitudes/risk/distributions, no persuasive message or experimental effect in source checked. FT could overturn if eligible outcome found.",2026-12-20
+W06,web,Wang et al. 2026,manuscript PDF (web-candidates),health_mixed,direct_rating,include,include,included,,"Included as direct-rating predictor; flag method_other, sensitivity-exclude. Do NOT use r=0.71 (theory model, not LLM).",2026-12-20
+W07,web,Bhattacharyya et al. 2026,ICLR 2026 proceedings,other,persona,include,include,included,,Persuasion-adjacent behavioural prediction; subgroup r values.,2026-12-20
+W08,web,Argyle et al. 2023,DOI:10.1017/pan.2023.2,other,persona,exclude,include,included,,"Borderline E4: adjudicated include under criterion-4 'choice'; flag for E4 sensitivity analysis. Tetrachoric r, not Pearson.",2026-12-20
+W09,web,Bisbee et al. 2024,DOI:10.1017/pan.2024.5,other,persona,exclude,maybe,excluded_TA,E4,"No message, choice, intention or experimental effect in source checked.",2026-12-20
+W10,web,Santurkar et al. 2023,arXiv:2303.17548 / ICML 2023,other,persona,exclude,maybe,excluded_TA,E4,"Opinion alignment (Wasserstein), no persuasion/experimental outcome in source checked.",2026-12-20
+W11,web,Aher et al. 2023,ICML 2023 PMLR 202,other,persona,include,include,included,,Experimental-effect outcome; pooled r NR in abstract checked.,2026-12-20
+W12,web,Dillion et al. 2023,Trends in Cognitive Sciences 27(7),other,calibrated,include,include,included,,Included calibrated rating-prediction; flag publication type (opinion+empirical box) for sensitivity.,2026-12-20
+W13,web,Ashokkumar et al. 2026 / Hewitt et al. WP,DOI:10.1038/s41586-026-10742-x,other,persona,include,include,included,,Version control: Nature 469 effects r NR in abstract; WP 476 effects r=0.85. Extract WP labelled as WP.,2026-12-20
+W14,web,Cui et al. 2025,PMID:40634686,other,persona,include,include,included,,Direction/effect-size outcomes; correlation NR in abstract checked.,2026-12-20
+W15,web,Park et al. 2024,arXiv:2411.10109,other,persona,include,include,included,,"Include, extract only eligible experiment/game outcomes at FT; GSS accuracy alone would be E4.",2026-12-20
+W16,web,Toubia et al. 2025,arXiv:2505.17479,other,persona,include,include,included,,Borderline: behavioural-task prediction; FT must confirm eligible task outcomes.,2026-12-20
+W17,web,Peng et al. 2025,arXiv:2509.19088,other,persona,include,include,included,,Intention/attitude outcomes in preregistered studies; average r needs per-outcome data for Fisher-z.,2026-12-20
+W18,web,Maier et al. 2025,arXiv:2510.08338,other,persona,include,include,included,,Persona+calibrated elicitation (SSR); raw Pearson r NR in abstract checked.,2026-12-20
+W19,web,Brand et al. 2023 rev.2026,DOI:10.2139/ssrn.4395751,other,calibrated,include,include,included,,Choice/valuation outcome; fine-tuning coded calibrated; single r NR in abstract checked.,2026-12-20
+W20,web,Cho & Lee 2026,SSRN abstract_id=7212319,other,persona,include,include,included,,"Choice/valuation; best-cell r, paired-unit n NR in source checked.",2026-12-20
+P01,pubmed_Q2,AI Surrogates 2026,PMID:41125476,other,unclear,exclude,exclude,excluded_TA,E5,Reference-list check at formal stage.,2026-12-20
+P02,pubmed_Q4,Orthodontic LLM communication 2026,PMID:43028582,health,unclear,exclude,exclude,excluded_TA,E1,"Title indicates LLM-as-communicator evaluation, not LLM-as-respondent benchmark.",2026-12-20
+P03,pubmed_Q4_Q6,Colonoscopy prep LLM 2026,PMID:42550998,health,unclear,exclude,exclude,excluded_TA,E1,LLM-generated assistance evaluated; wrong direction.,2026-12-20
+P04,pubmed_Q5,Flu vaccination risk communication 2026,PMID:42834081,health,unclear,exclude,exclude,excluded_TA,E1,Algorithm-assisted persuasion intervention; no simulated-respondent benchmark in title.,2026-12-20
+P05,pubmed_Q5,Personality-tailored persuasion 2026,PMID:41696465,other,unclear,maybe,maybe,awaiting_fulltext,,Title-level only in pilot files; direction of comparison unclear. Do not exclude yet.,2026-12-20
+P06,pubmed_Q5,HeartBot chatbot 2025,PMID:41105851,health,unclear,exclude,exclude,excluded_TA,E1,LLM as persuader/educator.,2026-12-20
+P07,pubmed_Q5,Vaping ads generation 2025,PMID:40742592,health,unclear,exclude,exclude,excluded_TA,E1,"Message generation/codesign, not simulated-respondent prediction in title.",2026-12-20
+P08,pubmed_Q6,Synthetic HRQoL survey 2026,PMID:42225193,health,persona,exclude,maybe,excluded_TA,E4,HRQoL survey-response generation; no message/choice/intention/experimental effect in title.,2026-12-20
+P09,pubmed_Q6,Social desirability health screening 2026,PMID:42979696,health,unclear,exclude,maybe,excluded_TA,E4,Questionnaire bias study; no persuasive message/experimental-effect benchmark in title.,2026-12-20
+P10,pubmed_Q1,AI agents nudges 2026,PMID:42296359,other,persona,maybe,include,awaiting_fulltext,,Promising experimental-effect design; FT must confirm same-manipulation human benchmark + extractable accuracy.,2026-12-20
