@@ -1,0 +1,27 @@
+# Stage 02 round-01 search queries — llm-persona-health-persuasion
+# PubMed run date (UTC): 2026-12-19; no date/language limits applied at search
+# Helper: ~/workspace/custom-connectors/custom.pubmed/bin/pubmed.py (esearch+esummary extension in pubmed_search.py, same credential mechanism)
+
+[Q1-main-literal] PubMed hits: 88 (retrieved 88)
+(LLM OR GPT OR "large language model") AND (persona OR "silicon sampling" OR "synthetic respondent" OR "simulated participant" OR agent) AND (predict OR mimic OR replicate OR validate) AND (persuasion OR message OR experiment OR "health communication")
+
+[Q1b-main-wildcard-searchplan] PubMed hits: 174 (retrieved 174)
+(LLM OR GPT OR "large language model") AND (persona OR "silicon sampling" OR "synthetic respondent*" OR "simulated participant*" OR agent*) AND (predict* OR mimic* OR replicat* OR validat*) AND (persuas* OR message* OR experiment* OR "health communication")
+
+[Q2-silicon-sampling] PubMed hits: 1 (retrieved 1)
+"silicon sampling"
+
+[Q3-llm-simulation-human-responses] PubMed hits: 414 (retrieved 414)
+("large language model" OR LLM OR GPT) AND (simulation OR simulate OR simulated OR simulating) AND ("human responses" OR "human behavior" OR "human behaviour" OR respondents OR participants)
+
+[Q4-persona-persuasion-health] PubMed hits: 2 (retrieved 2)
+("large language model" OR LLM OR GPT) AND (persona OR "synthetic respondents" OR "synthetic respondent" OR "simulated participants" OR "simulated participant" OR "silicon sampling") AND (persuasion OR persuasive OR "health communication" OR "message effectiveness" OR "perceived message effectiveness")
+
+[Q5-pme-llm] PubMed hits: 5 (retrieved 5)
+("perceived message effectiveness" OR "message effectiveness") AND (GPT OR LLM OR "large language model" OR "artificial intelligence")
+
+[Q6-synthetic-simulated-respondents] PubMed hits: 44 (retrieved 44)
+("synthetic respondents" OR "synthetic respondent" OR "simulated participants" OR "simulated participant" OR "synthetic participants" OR "synthetic sample") AND (LLM OR GPT OR "large language model" OR "generative AI")
+
+[Other databases — NOT searched here; manual export needed]
+Scopus, Embase, PsycINFO, Web of Science, ACM Digital Library: manual export needed (Scopus API entitlement insufficient from Muse, per MEMORY 2026-12-19; others no connector). arXiv/medRxiv/SocArXiv/OSF preprints and backward citation of silicon-sampling SLRs: separate step, not done in this PubMed run.
