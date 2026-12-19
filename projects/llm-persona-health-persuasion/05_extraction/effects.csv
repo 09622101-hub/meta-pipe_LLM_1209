@@ -1,0 +1,14 @@
+effect_id,study,domain,method,r,n_paired_units,metric_type,fisher_z_ready,adjudication_notes,source_locator
+E01,Sheeran et al. 2024 Study 1 text messages,health,calibrated,0.84,38,Pearson,yes,Seeded with 8 messages; evaluated remaining 38. 95% CI 0.71-0.91 in source.,web-candidates.md W01 row
+E02,Sheeran et al. 2024 Study 2 ads text-only,health,calibrated,0.53,202,Pearson,yes,Extractor2 used 220 total ads; adjudicated 202 scored ads (18 training excluded). CI 0.42-0.62.,web-candidates.md W01 row
+E03,Sheeran et al. 2024 Study 2 ads text+image,health,calibrated,0.83,202,Pearson,yes,"CI 0.78-0.87. Same benchmark as E02: dependency, do not treat as independent studies.",web-candidates.md W01 row
+E04,Bhattacharyya et al. 2026 webpage likability 18-24 males,other,persona,0.71,NR,Pearson,no,Subgroup r; paired-unit n NR in source checked. 'Up to 0.71' headline = this subgroup.,web-candidates.md W07 row
+E05,Bhattacharyya et al. 2026 webpage likability 18-24 females,other,persona,0.69,NR,Pearson,no,"Subgroup r; n NR. 55+ groups r=0.22-0.25 range only, not extracted as point estimate.",web-candidates.md W07 row
+E06,Argyle et al. 2023 vote choice 2012,other,persona,0.90,NR,tetrachoric,no,"Extractor2 mislabelled Pearson; adjudicated tetrachoric. Whole-sample; pure independents 0.31 (subgroup, see notes).",web-candidates.md W08 row
+E07,Argyle et al. 2023 vote choice 2016,other,persona,0.92,NR,tetrachoric,no,Pure independents 0.41 subgroup. n paired units NR.,web-candidates.md W08 row
+E08,Argyle et al. 2023 vote choice 2020,other,persona,0.94,NR,tetrachoric,no,Pure independents 0.02 subgroup: large accuracy gap. n NR.,web-candidates.md W08 row
+E09,Dillion et al. 2023 moral scenarios,other,calibrated,0.95,464,Pearson*,yes,*r type not named Pearson in source checked; coded Pearson* pending FT verification. Extractor2 n=480 incl 16 conditioning scenarios; adjudicated 464 evaluated.,web-candidates.md W12 row
+E10,Ashokkumar/Hewitt working paper experimental effects overall,other,persona,0.85,476,Pearson*,yes,WP version only. Extractor2 used Nature 469 effects; adjudicated WP 476 effects paired with WP r. Nature r NR in abstract. *type pending FT.,web-candidates.md W13 row
+E11,Ashokkumar/Hewitt working paper unpublished subset,other,persona,0.90,NR,Pearson*,no,Subset of E10; n NR in source checked. Do not pool with E10.,web-candidates.md W13 row
+E12,Peng et al. 2025 digital twins average,other,persona,0.197,164,correlation_type_NR,no,Average r across 164 outcomes/19 studies: Fisher-z variance 1/(n-3) NOT valid for an average correlation. Need per-outcome r. Adjudicated exact 0.197 over rounded 0.20.,web-candidates.md W17 row
+E13,Cho & Lee 2026 best part-worth,other,persona,0.72,NR,correlation_type_NR,no,"Extractor2 n=21 conjoint cells; adjudicated NR: cells are not the paired units of the part-worth correlation. Best of 21 cells, below 0.80 threshold: selective-best risk.",web-candidates.md W20 row
