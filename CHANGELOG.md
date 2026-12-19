@@ -1,0 +1,239 @@
+# Changelog
+
+All notable changes to meta-pipe are documented in this file.
+
+## [Unreleased]
+
+- **Manual database exports (CINAHL, CENTRAL)**: `ma-search-bibliography/scripts/import_export.py` loads a hand-exported `.bib` or `.ris` into a search round. Deterministic (no network, LLM or clock; output does not depend on export order) and fail-closed on count mismatches, unparsable, untitled or repeated records. `run_multi_db_search.py --manual-source` audits, merges and counts it with the API databases.
+  - **AI-use restriction**: these records default to `ai_use = restricted`, carried through dedupe, enrichment and the screening database (`AIUse`). `ai_screen.py` and the abstract fallback of `extract_arms_llm.py` never send them to an LLM.
+  - `multi_db_dedupe.py` now folds a record without DOI and PMID into its one identified copy with the same title and a year within one. Before, such records were always counted as unique. Merged counts can drop in rounds that hold records without identifiers.
+- **Stage assertions** (`ma-end-to-end/scripts/stage_assertions.py`): 16 data-integrity assertions, each with an ID, rule and fix, run at the stage that produces the data (02 search, 03 screening, 04 full text, 05 extraction, 08 certainty/RoB, 09 reporting) instead of only in the Stage 10 report. New: dual review and kappa >= 0.60 at screening, impossible extracted numbers, a source location for every study, risk of bias for every study. Enforced by `make check-stage` and the Stop hook for new projects (`gate_version: 2`); older projects get warnings. Catalogue: `ma-end-to-end/references/assertion-catalogue.md`; every assertion must have a seeded-defect test.
+- **Methods contract and content gates**, from the adhesive capsulitis NMA (Meng, BMJ 2026;395:e101057) and an audit of three other BMJ NMAs against the same checklist:
+  - `analysis_plan:` in `pico.yaml` (template updated): reference, each outcome's measure and MID with source, time-point windows and selection rule, harms outcomes, restricted populations, software.
+  - `ma-end-to-end/scripts/methods_gate.py` checks content at Stages 01, 05, 06, 07 and 08 (time points chosen by the rule, evidence profile present, wording matched to certainty, "clinically meaningful" only with a MID, safety claims with the "not reported is not absent" caveat, indirectness rated, software versions and a data statement). It runs inside `make check-stage`, in the Stage 10 report, and as a Stop hook (`tooling/hooks/methods-gate.sh`) that blocks only when work moved past a failing stage.
+  - `ma-data-extraction/scripts/select_timepoints.py`: one assessment per trial, outcome and window (arms of a trial at the same time), timing-imbalance report by treatment, alternative-rule datasets for sensitivity.
+  - `ma-network-meta-analysis/scripts/evidence_profile.py`: per treatment vs the reference, direct trials, % direct evidence, no-direct flags, restricted-population share, position against the MID.
+  - The three example projects now pass: `tdxd-neoadjuvant-bc` rates CINeMA indirectness (`nma_07_indirectness.R`; no confidence rating changed) and states the China-only applicability limit; `ici-breast-cancer` drops "clinically meaningful" claims made without a MID and adds the harms caveat; `dlbcl-frontline-nma` adds an evidence profile and a harms section from double-extracted, quoted trial data.
+- Generate quickstart guides from project inputs and check skill links, the Python lockfile, and the screening CLI in CI.
+- Validate arm-level inputs before R analysis and deduplicate metadata lookups within each API run.
+- Document isolated reviewer worktrees and add a runnable published-result replication.
+- **PDF layout audit** (`ma-publication-quality/scripts/pdf_layout_audit.py`): after every PDF render, checks the PDF's glyph boxes for overprinted text (long tables whose overflow rows Typst piles on top of each other at the page foot), text off the page or below the page number, and over-wide tables; rasterises flagged pages with the offending text boxed in red plus a contact sheet into `09_qa/pdf_layout/`. Fails `build_manuscript.sh --render`, `make check-stage STAGE=07` (when a PDF exists) and the Stage 10 submission gate. Fix, re-render and re-run until it passes.
+- **Typst long-table fix**: Quarto emits captioned tables as figures of kind `"quarto-float-tbl"`, so the template's `figure.where(kind: table)` breakable rule never applied. The template now makes `quarto-float-tbl` figures breakable and sets table cells ragged (`justify: false`) at 9 pt; new lint rule **L017** (`lint_qmd.py`, auto-fixable) flags a `typst:` format block without the breakable rule.
+- **End-to-end run fixes (#109–#114)**, from the `fl-chemo-free-celestimo` test run:
+  - `pubmed_fetch.py` exports NCBI Bookshelf records (`PubmedBookArticle`) as `@book` instead of dropping them, retries any PMID esearch counted but efetch never returned, and logs the rest as `unretrievable_ids` with `esearch_count` instead of aborting; `--strict` keeps the old hard failure. `search_audit.py` shows those IDs in the source's issue column (#109).
+  - `scopus_fetch.py` retries timeouts, dropped connections, 429 and 5xx with exponential backoff (`--timeout`, `--retries`, `--backoff`). If a page still fails, it writes the records fetched so far and a log with `complete: False`, `error` and `next_start`, then exits non-zero (#110).
+  - `build_queries.py --pico` accepts PICO elements as plain strings, lists, or `description` / `name` / `terms` mappings, so the Stage 01 `pico.yaml` feeds it directly (#111).
+  - `setup.sh` finds uv in `~/.local/bin`, sets `TMPDIR` on a small `/tmp` and `TAR_OPTIONS=--no-same-owner` as root in a container, retries a failed R install once and ends with a warning summary. `r_deps.R` retries the rjags 4-16 build for JAGS 4 and falls back to the repository binary. ENVIRONMENT_QUICK_START documents the `pcnetmeta` / `MBNMAdose` Bioconductor gap (#112).
+  - The Stage 10 gate (`final_qa_report.py`) stamps its report with `Generated:`, marks checks whose inputs are not generated yet as `PENDING` (with the command that writes them), and reports `INCOMPLETE` rather than `BLOCKED` when nothing failed on content. PRISMA failures now name the mismatched record IDs and count sources, and GRADE failures name the row, outcome and missing field (#113).
+  - `import_keys_csv.py status --require NAMES` exits 3 with a fix-it message (names only) when a key is missing. `run_multi_db_search.py` checks the keys for the selected databases before it searches anything. The api-keys skill documents which delegated sessions inherit `.env` (#114).
+- **Muse connector route in the api-keys skill** (#116): for agent-side PubMed/Scopus searches, the user enters the key on the Secure Vault API-access page (not the website-login form). The skill gives the provider slugs, hosts, schemes and key placement, a read-only verification call for each (retry PubMed once on timeout), the two-track limitation (a connector credential never reaches `.env`, so Stage 02 still needs the key sheet or `op://`), and what to do when a user pastes a key into the chat: stop, don't use it, rotate it.
+- **Manuscript and PRISMA fixes from the end-to-end run (#118–#122)**:
+  - New `ma-manuscript-quarto/scripts/rendered_crossrefs.py` reads a rendered PDF/HTML/DOCX for literal `?@tbl-` / `?@fig-` / `?@sec-` references. `build_manuscript.sh --render` and the Stage 10 gate fail on any. Lint rule **L018** (auto-fixable) finds a `: Caption {#tbl-x}` line separated from its table by the footnote paragraph, the cause of `?@tbl-x` (#118).
+  - Lint rule **L019** flags a figure whose height plus caption exceeds the text block. Height comes from `height=`/`width=` or the image's aspect ratio; page size, margins and font size come from `index.qmd`. Figure review item 10 (rendered-PDF page fit) is now required before a round is complete (#119).
+  - `prisma_flow.py` accepts reports from other sources (hand-search, citation lists) declared in `04_fulltext/other_sources.csv` (`record_id,source`): screening include/maybe + other sources must equal the full-text decisions. They are reported per source, and a record the database search also found is rejected (#120).
+  - `build_manuscript.sh` checks `uv.lock` once. If it is out of step, it names the mismatch and the fix and runs with `--frozen` instead of failing every step. A length-lint step that cannot run is reported as such, not as a length failure. L018/L019 block the build (#121).
+  - `claim_table_check.py` names each mismatched value and fails when a claim's source cell is already rounded to one more decimal that ends in 5, where double rounding can misreport it (1.0645 → 1.065 → 1.07). The manuscript skill documents "round once, from the exact estimate" (#122).
+
+## [v2026.12.09-105cff7](https://github.com/htlin222/meta-pipe/releases/tag/v2026.12.09-105cff7)
+
+### Added
+- **Cross-registry grouping in the topic competitor scan**: a review registered in more than one of PROSPERO / INPLASY / OSF is now reported once. Records from different registries are grouped when their titles are near-identical (normalised, token overlap ≥ 0.8 and sequence similarity ≥ 0.88, registered within 2 years) or when one title cites the other's registration number. The group is listed under its PROSPERO (else INPLASY) record with `also_registered_as`; an adjudication of any ID applies to the whole group; an OSF copy takes its status from a PROSPERO/INPLASY copy instead of being assumed ongoing (so a completed PROSPERO review is not resurrected by its OSF copy); a blocked group is not listed again for adjudication. `opportunities.csv` gains `registrations_high_unique`. On the four example topics it merged one real duplicate (CRD420261325755 = OSF:43cyk) and no false pairs
+- **OSF Registries in the topic competitor scan** (`ma-topic-intake/scripts/osf_client.py`): the Stage 00 scan now covers all three common SR/MA protocol registries (PROSPERO, INPLASY, OSF). Read-only over `api.osf.io/v2/registrations` with its own positive control (`OSF:apwef`). OSF's title filter is a single substring and `date_registered` is not filterable, so the scan runs one title search per condition synonym on `date_created` (window widened by a year) and judges recency on the registration date. OSF has no review-status field: a recent, non-withdrawn SR/MA registration (by title or template) counts as ongoing and can block (`HOLD_OR_REJECT`); primary-study preregistrations cap at PARTIAL. A condition synonym too broad to retrieve (e.g. the acronym `CIT`) is narrowed to title searches per intervention synonym, which is complete for blocking (HIGH) matches; any failure or remaining truncation is `UNKNOWN`. Adjudication keys `OSF:<id>`; `opportunities.csv` gains `osf_hits_high`
+- **INPLASY in the topic competitor scan** (`ma-topic-intake/scripts/inplasy_client.py`): the Stage 00 scan now searches [INPLASY](https://inplasy.com/projects/) as well as PROSPERO, so a topic registered only on INPLASY is caught. Read-only, over the site's public WordPress search (`/wp-json/wp/v2/pages`, total from `X-WP-Total`); parses both the 2020–2025 and the 2026 page layouts (accession, title, review status) and drops the bimonthly listing pages. WordPress search has no OR, so the scan runs one AND-search per condition × intervention synonym pair (plus condition-only within the registry window) and unions them; `setting` is applied to titles locally, not in the search, to keep the call count down Same fail-closed contract as PROSPERO: its own positive control (`INPLASY202030017`), and any failure, unparseable page or truncation makes the decision `UNKNOWN`. Ongoing, recent, comparative INPLASY protocols block a topic (`HOLD_OR_REJECT`) exactly like CRD records; adjudications accept `INPLASY…` keys; `opportunities.csv` gains `inplasy_hits_high`
+
+## [v2026.12.09-bc89634](https://github.com/htlin222/meta-pipe/releases/tag/v2026.12.09-bc89634)
+
+### Fixed
+- **`bib_subset_by_ids.py`**: fixed `TypeError: object of type 'BibDatabase' has no len()` crash when printing loaded entry counts, and removed redundant unclosed non-UTF-8 file read
+- **`nmakit.R` / `metapipe::mp_nma()`**: automatically completes missing pairwise contrasts for multi-arm contrast-level trials given in standard `k - 1` trial-reference format (e.g., 3-arm oncology HR RCTs) using `TE_ab = TE_a0 - TE_b0` and positive-definite shared-arm variance `0.5 * min(seTE^2)`, with a transparent diagnostic note in `issues`
+- **`nma_15_bayes_armlevel.R`, `nma_15_bayes_figures.R`, `nma_16_bayes_robustness.R`, `metapipe::mp_bayes_nma()`**: bijectively sanitize combination treatment IDs containing `+`, `-`, `/`, or spaces before `gemtc::mtc.network()` and restore original names in all outputs and figures; replace unescaped regex prefix stripping with fixed-prefix slicing; add `NMA_ADAPT`/`NMA_ITER`/`NMA_THIN` env overrides and warn when `max R-hat > 1.05`
+- **`validate_nma_outputs.py`**: recognize `treat1`, `treat2`, and `comparator` columns in contrast-format `extraction.csv`
+- **Quarto Typst template (`ma-manuscript-quarto/assets/quarto/index.qmd`)**: enable `#show figure.where(kind: table): set block(breakable: true)` so multi-row clinical tables break cleanly across PDF pages instead of clipping
+- **Workflow & methodology gates**: added Prior-Review/Novelty and Time-Zero/Estimand alignment checks to `feasibility-checklist.md`, explicit `registration:` block to `pico-template.yaml`, Step 1c Prospective Registration Gate & Cochrane-tier search/safety guidance to `ma-end-to-end/SKILL.md`, and sparse/star-network heterogeneity prior guardrail to `ma-network-meta-analysis/SKILL.md`
+
+### Added
+- **Topic competitor scan** (`ma-topic-intake/scripts/topic_competitor_scan.py`, Stage 00 Step 0): searches PROSPERO protocols and PubMed SR/MA/NMA of the last 3 years for each candidate topic in a YAML file and writes an opportunity database (`scan.json`, `opportunities.csv`, `report.md`) with a fail-closed decision: `UNKNOWN` (any search failed, was truncated, or the registry positive control failed) → `HOLD_OR_REJECT` (ongoing, recent, comparative protocol overlaps) → `REJECT` (equivalent review published after the newest key trial, or a manual gate false) → `PENDING_REVIEW` (unadjudicated flagged records or open gates) → `GO`. Human adjudications (`overlap` / `different`) per CRD/PMID are kept in the YAML. Wired into `ma-topic-intake/SKILL.md`, the feasibility checklist and `brainstorm-topic`
+- **`prospero_client.py`**: read-only PROSPERO client and CLI (`health`, `get`, `search` with year/status filters, JSON/CSV/RIS export), a Python port of the public-discovery part of [PROSPERO-MCP](https://github.com/erichuang777777/PROSPERO-MCP) (ISC). Unlike the original it raises on every failure instead of returning an empty list, including two cases found in live testing: a `term`/`actual` mismatch makes PROSPERO return every recent record, and anonymous `record/checksimilarrecords` answers HTTP 200 with `status: error`
+- **`metapipe` R package** (`packages/metapipe/`, optional): the stable NMA code as functions. `mp_nma()` = nmakit's one-call frequentist NMA (figures, league table, ranking, CINeMA-style checks, report); `mp_bayes_nma()` + `mp_write()` + `mp_bayes_figures()` = `nma_15_bayes_armlevel.R` + `nma_15_bayes_figures.R` (parallel, seed-reproducible chains). `make metapipe` installs it, `make metapipe-test` tests it. Nothing in the pipeline depends on it: the scripts stay the reference implementation, and `tests/test_metapipe.py` runs both on the same data and fails if any table, summary or PNG differs (PDFs compared page by page). `R/nmakit.R` is generated from the asset by `tooling/setup/sync_metapipe.sh`
+
+### Performance
+- **Parallel LLM steps**: `ai_screen.py` (abstract and full text, single and batched), `assess_rob2.py`, `extract_arms_llm.py` and `llm_extract_cli.py` run `MA_LLM_CONCURRENCY` / `--workers` calls at once (default 6) through `llm_backend.map_ordered`. Results are applied in input order, so the output files are byte-identical to a serial run (tested). Measured on 24 real abstracts: 119 s serial vs 22 s parallel, decisions identical
+- **Retries**: transient backend failures (timeout, 429, 5xx, overload, dropped connection) are retried with exponential backoff and jitter (`MA_LLM_RETRIES`, default 2); permanent errors fail at once. A subprocess timeout is now reported as an LLM error instead of crashing the step
+- **R**: `nma_16_bayes_robustness.R` fits the UME and the two empirical-prior models in parallel; `nma_15_run_sensitivity.sh` defaults to one job per CPU core. Every forked fit has its own fixed seed, so serial (`NMA_PARALLEL=no`, or Windows) and parallel runs give identical numbers
+- **Parallel MCMC chains** `ma-network-meta-analysis/assets/r/nma_parallel_chains.R`: `mtc_run_par()` is a drop-in for `gemtc::mtc.run()` that runs each chain in its own process with the initial values and JAGS seed it would get serially; `with_parallel_chains()` does the same for models gemtc fits internally (node-splitting). Same draws up to floating-point rounding (largest difference 2e-15; every table identical as text). Main fit 8.7 s → 2.7 s; `nma_15` end to end 61 s → 34 s. The trace figure labels each parameter once instead of each draw (figures 12.5 s → 9.7 s, PNG byte-identical)
+- **Reproducible Bayesian fits (fix)**: rjags seeded every chain from the clock unless the inits carried `.RNG.seed`, so `set.seed()` never made gemtc or pcnetmeta runs repeatable, and two runs of `nma_15` gave slightly different numbers. `nma_15`, `nma_16` and `nma_17` now give each chain a seed drawn from R's RNG, so `NMA_SEED` reproduces every table exactly (verified: two runs, and serial vs parallel, byte-identical). Measured on the T-DXd network: `nma_15` 52 s → 42 s, `nma_16` 31 s → 16 s
+- **Own R dependency tool** `tooling/setup/r_deps.R` with one manifest `tooling/setup/r-packages.txt` (groups core, manuscript, nma, methods; required / optional / GitHub). Posit Package Manager binaries on Linux and CRAN binaries on macOS/Windows (never compiling silently), one parallel install of everything missing, presence checks that never load a package, one retry, and the special cases of the old module installers (rjags matched to the JAGS major version, netmeta 2.9-0 fallback, libglpk hint, GitHub-only tsaskill). Measured on a clean library (Ubuntu 24.04, 4 cores), the 11 core packages and their dependencies:
+  - old `setup.sh` path (source from cloud.r-project.org, serial): **1,173 s, and it failed** (`fs` did not compile, so `gt` would not load)
+  - `r_deps.R --groups core,manuscript` (21 packages, 117 with dependencies): **44 s, all load**
+  - `r_deps.R --check`: 0.25 s; a run with nothing missing: 0.2 s
+  - `setup.sh`, `setup_r_environment.R`, `install_nma_r_deps.R` and `install_methods_r_deps.R` now all go through it (the last three are thin wrappers kept for existing instructions); `make r-deps [CHECK=1] [GROUPS=...]`
+- `verify_environment.sh` reported "ENVIRONMENT SETUP INCOMPLETE" whenever renv was not initialised, even with every package installed, and otherwise started ~16 R processes; it now runs one `r_deps.R --check`
+- `extract_pdf_text.py` serialises pdfplumber parsing behind a lock so it is safe to call from worker threads
+
+### Added
+- **Methods best practices (2024–2026 literature)**, mapped to pipeline steps in `ma-end-to-end/references/methods-best-practices.md`: estimand + MID in the protocol, Core GRADE and minimally contextualised NMA conclusions, ROB-ME template, zero-event defaults, threshold analysis (`nmathresh`), population-adjustment decision tree (ML-NMR / MAIC / STC), RVE, E-values, ROBINS-E
+  - `pico-template.yaml` gains `estimand:` (target population, summary measure, intercurrent events, MID, effect modifiers) and `certainty:` blocks
+- **Pairwise robustness set** `ma-meta-analysis/assets/r/10_robustness.R`: REML+HK with prediction interval and Q-profile τ CI; Bayesian posterior P(benefit) / P(beyond MID) with half-normal τ priors (`bayesmeta`); trial sequential analysis as a supplement via `tsaskill` (htlin222/trial-sequential-analysis-skill); PET-PEESE, 3-parameter selection model, limit meta-analysis, trim-and-fill. Guide: `references/robustness-analyses.md`
+- **Dose-response** `ma-meta-analysis/assets/r/11_dose_response.R`: Greenland-Longnecker, one-stage restricted cubic spline (Crippa 2019) primary, two-stage sensitivity, Wald test for non-linearity, GRADE Guidance 38 wording
+- **NMA exchangeability check** `ma-network-meta-analysis/assets/r/nma_17_exchangeability.R` (Step 4b): arm outcome vs effect modifiers, trial risk by treatment, L'Abbé-type plot, contrast-based vs direct vs arm-based (`pcnetmeta`) vs naive estimates with disagreement flags (Tu & Hodges 2026; Elliott & Meyer example)
+- **New module `ma-diagnostic-accuracy`** (Stage 06c): bivariate binomial GLMM with SROC confidence/prediction regions, LR±, DOR, per-1,000 consequences (`dta_01_bivariate.R`); Bayesian DTA network meta-analysis, Nyaga ANOVA model (`dta_02_nma_bayes.R`); QUADAS-3 / QUADAS-C / GRADE DTA / PRISMA-DTA guide
+- **Manuscript integration**: every analysis script writes Methods/Results paragraphs with the real numbers to `06_analysis/manuscript_snippets/`; `ma-manuscript-quarto/scripts/collect_snippets.py` (run by `build_manuscript.sh` and `render_manuscript.py`) collects them and the supplementary figures into `07_manuscript/_generated/*.md`, which the Quarto scaffold includes. Snippets not included by any `.qmd` are flagged
+- **RAISE AI-use disclosure**: `llm_backend.record_use()` logs every scripted LLM step to `00_overview/ai_use_log.jsonl`; `tooling/python/ai_disclosure.py` writes the supplementary disclosure (tools, models, records, AI-vs-human agreement and kappa) and a Methods paragraph
+- `tooling/setup/install_methods_r_deps.R` installs the R packages for the new scripts (tsaskill from GitHub)
+- Tests: `tooling/python/tests/test_methods_scripts.py` (AI log, disclosure, collector; R smoke tests on fixtures, skipped without R)
+
+### Changed
+- **Platform-agnostic pipeline**: runs with any coding agent (Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot, OpenCode, Aider) or none; guide in `docs/AGENT_PORTABILITY.md`
+  - `AGENTS.md` is the canonical instruction file; `CLAUDE.md` and new `GEMINI.md` are symlinks. It now states the conventions: `/ma-xyz` means "read `ma-xyz/SKILL.md`", and "subagent" or "web search" mean whatever the agent offers, with scripted fallbacks
+  - New `tooling/python/llm_backend.py`: `ai_screen.py`, `assess_rob2.py`, `extract_arms_llm.py` and `llm_extract_cli.py` no longer hard-code `claude -p --model haiku`. `MA_LLM_BACKEND` selects `claude`, `codex`, `gemini`, `openai` (any OpenAI-compatible endpoint, including local Ollama/vLLM) or `cmd` (any stdin→stdout command); `auto` picks the first available. `MA_LLM_MODEL` sets the model. Unit tests in `tests/test_llm_backend.py`
+  - Gates moved out of Claude hooks into plain scripts: `tooling/hooks/pipeline-progress.sh` (also fixed for Linux: it used BSD-only `stat -f`) and `tooling/hooks/check-stage.sh`. `.claude/hooks/pipeline-progress.sh` and `ma-agent-teams/hooks/task-completed.sh` are now thin adapters
+  - New `Makefile`: `make status | progress | check-stage | lint-length | skills | llm-check | test`
+  - `tooling/sync-skills.sh --target DIR` syncs skills into any agent's skills folder
+  - Skills reworded: tool-neutral web search and subagents (screening, extraction, full-text, figure review, brainstorm); manual-team instructions for `ma-agent-teams`; setup and init messages say "open your coding agent"
+  - `validate_skills.py` checks the canonical `ma-*/SKILL.md` modules instead of `.claude/skills/` copies; `validate_module_registry.py` and the environment tests check `AGENTS.md`
+
+### Changed
+- **Clean slate for forks**: the repository no longer carries the maintainer's working state
+  - Removed `projects/gcsf-neutropenia/` (unfinished) and `docs/archive/` (internal phase reports). The CDK4/6 lessons-learned case study stays summarised inside `feasibility-checklist.md`
+  - `projects/ici-breast-cancer/` keeps its analysis and manuscript but drops session status and progress notes, notes about building the framework, `_archive/`, and `08_documentation/`. That folder held stale snapshots of framework guides, including a nested `CLAUDE.md` that Claude Code would auto-load in place of the current instructions
+  - Personal paths (`/Users/htlin/...`) replaced in 50+ docs and scripts. Shell snippets use `cd "$(git rev-parse --show-toplevel)"`; R scripts no longer `setwd()` to an absolute path; Python tools default to paths relative to the project
+  - `.claude/settings.local.json` (personal permissions) is no longer tracked. Copy `.claude/settings.local.json.example` to enable agent teams. `.claude/CLAUDE.md` no longer describes a personal Telegram bot setup
+  - Removed `tooling/bash/create_project_repos.sh` (created private repos for the maintainer's own projects)
+- **README** rewritten for discovery: keyword-led summary, pipeline diagram and NMA figure showcase in light and dark variants (`<picture>` + `prefers-color-scheme`), descriptive alt text, both example projects, FAQ, single citation block. Images are regenerated by `tooling/scripts/make_readme_figures.R` (also writes a 1280×640 `social-preview.png`)
+
+### Fixed
+- nmakit: non-ASCII characters in R string literals (arrows, mid-line point, minus sign, CJK aliases) are now `\u` escapes, so they survive `Rscript` parsing the file in the C locale before the UTF-8 switch runs
+
+### Added
+- **`meta-pipe.skill` release on every update to `main`** (`.github/workflows/release-skill.yml`). `tooling/build-skill.sh` packs the modules, tooling, setup scripts and the `ici-breast-cancer` example (git-tracked files only) under a root `SKILL.md` router (`tooling/skill/SKILL.md`), validates it, and the workflow publishes it with a SHA-256 checksum as release `vYYYY.MM.DD-<sha>`
+- **nmakit — journal-style NMA publication figures with an automated figure QC loop** (`ma-network-meta-analysis/assets/nmakit/`, template `nma_14_publication_figures.R`)
+  - One call: data detection/validation → netmeta (REML) → P-score, SUCRA, P(best) and 95% rank intervals → quality checks → network graph, league table, forest plot, beading plot, netsplit, rankogram, funnel → styled XLSX league table → `report.md` (quality checklist, draft methods/results, legends) → `summary.json`
+  - House styles copied from published open-access NMAs: `lancet` (Cipriani 2018; mid-line decimals, significance-coloured forest, navy-diagonal league table) and `bmj` (Karlsson 2024, Yao 2024; certainty-coloured boxed forest, two-tint league table). The beading plot follows Chiang et al. 2024. Rules are written down in `references/nma-figure-styles.md`
+  - Figure QC loop: each figure is previewed, pixel-checked for ink touching the edge (clipping) and for excess white space, self-resized, then exported. This caught CJK labels that broke under Rscript's C locale and clipped network labels
+  - Quality layer: design-by-treatment and node-splitting inconsistency (reported as "not assessable" in star networks, never as "no concerns"), comparison-adjusted Egger, leave-one-study-out ranking stability via an exact GLS re-fit (matches netmeta P-scores to 1e-4, ~100× faster than refitting), and a CINeMA-style pre-assessment with contribution-weighted RoB
+  - Input robustness: arm-level long/wide, contrast-level, or effect + 95% CI columns (log scale for ratios); explicit `columns` mapping; flags near-duplicate treatment names (`R2-CHOP` vs `R2CHOP` in `dlbcl-frontline-nma`); disconnected-network handling
+  - `validate_nma_outputs.py` gains an optional "Publication figures (nmakit)" check that reads `summary.json`
+  - `selftest.R`: 33 regression tests
+- Open-data extraction ladder — recovers arm-level trial data without institutional access, which is what most of a run outside a university network is otherwise missing
+  - `tooling/python/extract_ctgov_arms.py` — per-arm outcomes and adverse-event counts from ClinicalTrials.gov results. Sponsor-reported primary data, often more complete than the paper: papers summarise safety, the registry tabulates every term with a numerator and denominator per arm
+  - `tooling/python/extract_arms_llm.py` — arm-level extraction from the best available source per record, strongest provenance first
+  - `tooling/python/consolidate_extraction.py` — merges registry and extracted arms by provenance rather than convenience
+  - `tooling/python/assess_rob2.py` — RoB 2 from retrieved full text only; an abstract cannot support a risk-of-bias judgement and the script refuses to pretend otherwise
+  - `ma-data-extraction/references/open-data-sources.md` — the five tiers, with measured coverage: on one review, 18 PDFs retrieved against 27 recoverable from Europe PMC, 8 of 27 registered trials with posted results, and 41% of included studies carrying an NCT id that appeared nowhere in the manifest
+- `ai_screen.py --shard i/n` — stratified sharding so screening runs in parallel; the serial path measured 13.8 s/record, which is 21 hours for two reviewers over 2,756 records. With `merge_screening_shards.py`, which verifies the merged count equals the input exactly, because a lost record is a corrupted PRISMA flow
+- `ma-search-bibliography/scripts/ctgov_fetch.py` — ClinicalTrials.gov as a searchable source
+- `tooling/python/build_screening_database.py` — bridges Stage 02's BibTeX to the CSV `ai_screen.py` expects; nothing else in the pipeline did
+
+### Fixed
+- **Full-text screening was screening abstracts.** Downloaded PDFs were never read, so the full-text kappa measured nothing. Three defects compounded it: `exclude` was the fallback for a parse or retrieval failure, which turns infrastructure failure into an eligibility exclusion; 51 of 122 "PDFs" were HTML interstitials (a paywall returns a login page, not a 404); and the text was never extracted. All three produce plausible-looking numbers, which is why none of them surfaced until the outputs were read
+- `ai_screen.py` reviewer-2 pass overwrote reviewer 1's column, silently halving an independent dual review while the kappa still computed
+- `build_queries.py` emitted PubMed field tags into the Scopus query (`TITLE-ABS-KEY("Breast Neoplasms"[MeSH])`), which Scopus accepts silently and answers with nonsense
+- `create_pdf_manifest.py` never mined NCT ids from titles and abstracts, leaving the column empty for every row
+- `download_oa_pdfs.py` recorded an OA landing page with no direct PDF link as unavailable, under-reporting what is reachable
+- `publication_readiness_score.py` used file size as a DPI proxy. The proxy points the wrong way: R's `png(res=300)` writes the right pixels and no `pHYs` chunk, so the file declares 72 dpi while being larger than `ragg::agg_png`, which declares 300. It now reads the chunk
+- Three scoring bugs in `publication_readiness_score.py` that let it report 124/100
+
+### Added
+- Orchestration harness (`.demo/`) — drives a worker Claude Code pane through the pipeline from a second session over the [herdr socket API](https://herdr.dev/docs/socket-api/), one stage at a time
+  - `preflight.sh` — 40+ checks that the environment can *finish* a run before it starts. Checks that things run rather than that they are installed: compiles a JAGS model through `rjags`, renders a PDF through Quarto, authenticates each API key live, and lints every prompt so a script path or CLI flag that does not exist is caught in seconds instead of mid-stage
+  - `run.sh` — steps the worker through `steps.conf`. Completion is a sentinel file the worker writes **and** a verify command that inspects the artifacts, never the agent's status; liveness is the pane's revision counter, so the budget is an inactivity timeout rather than a wall clock; a worker that is genuinely stuck writes `<id>.blocked` and the run stops for a person
+  - `steps.conf` — per-stage timeout and verify command. Verify checks content (a kappa in the agreement file, a confirmed analysis type in `pico.yaml`, a minimum figure count), not mere file existence
+  - `prompts/` — one prompt per stage, with the standing rules re-sent on every step so they survive the worker's context compaction
+  - `reset.sh` — archives a finished run and re-initializes the project; `--keep-search` carries the slowest, most rate-limited stage forward
+  - `README.md` — the design rationale, written as the list of failures each guard exists to prevent
+- `.claude/hooks/pipeline-progress.sh` — Stop hook that snapshots pipeline progress after every turn to `projects/<name>/.progress/` (`PROGRESS.md` stage board, append-only `progress.jsonl`, `status.json`). Documented in `.claude/hooks/README.md`, including why it must not be used for liveness: a session started before the hook was last edited keeps the old copy, and nothing outside that session can reload it
+
+### Fixed
+- Replace deprecated `datetime.utcnow()` with timezone-aware `datetime.now(timezone.utc)` across 13 files (29 call sites). Output string shape preserved (`...Z` suffix, no `+00:00`). Eliminates all pytest `DeprecationWarning`s
+- `tests/test_project_status.py::test_all_stages_complete` — update fixture to create `04_fulltext/manifest.csv` matching the current validation lambda (was creating `round-01/unpaywall_results.csv` from an earlier schema)
+
+### Added
+- Sprint 3 of pipeline design fixes (#38)
+  - `session_log.py append` subcommand — writes append-only provenance stamps to `09_qa/sessions/artifact_stamps.jsonl` (who/stage/deviations) and attaches to the active session when one exists
+  - `ma-end-to-end/references/artifact-stamping.md` — documents the stage-exit provenance convention
+  - Stage-exit stamping snippets wired into `ma-screening-quality`, `ma-data-extraction`, `ma-meta-analysis`, and `ma-manuscript-quarto` SKILL files
+- Sprint 2 of pipeline design fixes (#38)
+  - `init_project.py`: `--mode {strict,draft}` flag. Draft mode writes `.ma_meta.json` with `quality_mode: draft` and a `DRAFT_MODE.md` notice so fast-prototype runs are explicit and non-publishable
+  - `tooling/python/project_meta.py`: shared helper that reads `.ma_meta.json` (single source of truth for project quality mode)
+  - `validate_pipeline.py`: reads quality mode and reports unchecked items as NOTES (exit 0) in draft mode, FAILURES (exit 2) in strict mode; added `--json` output for programmatic consumers
+  - `ma-data-extraction/templates/prognostic_factor.yaml` + `.md`: 19-field 2×2 extraction template for binary exposure → binary outcome studies. Plugs directly into `create_extraction_template.py`
+- Sprint 1 of pipeline design fixes (#38)
+  - `ma-search-bibliography/scripts/enrich_abstracts.py`: new abstract enrichment stage (Entrez → CrossRef → OpenAlex fallbacks) so dedupe.bib records reach screening with abstracts populated
+  - `tooling/python/CLAUDE_CLI_FLAGS.md`: documents required `claude` CLI flags, minimum version (2.1.100), and the `--bare` + `ANTHROPIC_API_KEY` auth interaction
+  - `scopus_fetch.py`: reports `opensearch:totalResults`, warns on silent truncation, adds `--strict-cap` flag
+  - `ai_screen.py`: startup `_assert_claude_cli()` check verifies `--bare` and `--output-format` flags exist
+
+### Changed
+- `ai_screen.py`: `_invoke_claude()` now uses `claude -p --bare --output-format json` when `ANTHROPIC_API_KEY` is set, cutting per-call input tokens from ~10k → ~1.5k; falls back to non-bare with a one-time warning when only OAuth is available
+- `ai_screen.py`: `META_PIPE_ROOT` resolved from `$MA_PIPE_ROOT` or module-relative path instead of hardcoded `/Users/htlin/meta-pipe`
+- `tooling/python/pyproject.toml`: pinned `rapidfuzz`, `lxml` (biopython, bibtexparser, requests were already present); ran `uv lock`
+
+### Fixed
+- Fix hooks schema in `.claude/settings.local.json` (matcher + hooks array structure)
+
+## [2026-03-24]
+
+### Added
+- Agent teams orchestration framework for parallel meta-analysis (#28)
+  - Hook scripts for `TaskCompleted` and `TeammateIdle` events
+  - Team spawn helper (`tooling/python/team_spawn_helper.py`)
+  - Role-specific prompts in `ma-agent-teams/prompts/`
+  - G-CSF neutropenia NMA test project for agent teams validation
+- Academic and Non-Commercial Use License (English + Chinese)
+
+### Fixed
+- Verification script bugs (#26)
+- `setup.sh` fails on macOS ARM: R package 'fs' requires cmake (#24)
+- Missing file noted when creating new projects (#22)
+
+## [2026-03-22]
+
+### Added
+- Peters' test for binary outcomes and low-power caveat in bias analysis
+- Semi-automated GRADE with computed suggestions and rationale (#16)
+- Stage 04b full-text eligibility screening (PRISMA item 16)
+- CITATION.cff with Lin HT as first author (#14)
+- Manuscript `.gitignore` and Vancouver citation style
+
+## [2026-03-21]
+
+### Added
+- Manuscript scaffold, dashboard plan, and Python test suite
+- Publish workflow to high-IF journal article (#9)
+
+### Fixed
+- League table heatmap not included (#3)
+
+## [2026-03-19]
+
+### Added
+- `.gitignore` for ici-breast-cancer project
+- Script to create GitHub private repositories
+
+## [2026-02-17]
+
+### Added
+- Phase 2 enhancements (AI automation 95-98%)
+  - `publication_readiness_score.py` — objective 0-100% score
+  - `validate_nma_outputs.py` — NMA-specific validation (7 checks)
+  - Enhanced `claim_audit.py` — overclaim detection (12 patterns)
+  - `nma-completion-checklist.md` — 25-item pre-submission checklist
+
+## [2026-02-08]
+
+### Changed
+- Migrated all projects to `projects/<project-name>/` structure
+- Legacy data moved to `projects/legacy/`
+
+## [2026-02-06]
+
+### Added
+- Initial release of meta-pipe
+- Complete meta-analysis pipeline: 10 stages from topic intake to submission
+- Skills: `ma-topic-intake`, `ma-search-bibliography`, `ma-screening-quality`, `ma-fulltext-management`, `ma-data-extraction`, `ma-meta-analysis`, `ma-network-meta-analysis`, `ma-manuscript-quarto`, `ma-peer-review`, `ma-publication-quality`
+- End-to-end orchestration (`ma-end-to-end`)
+- Module registry validation and management
+- LLM-assisted data extraction tools (Stage 05)
+- PROSPERO protocol generator, RoB 2 and ROBINS-I assessment tools
+- Generalized PDF retrieval tools for systematic reviews
+- Example project: ICI in triple-negative breast cancer (5 RCTs, N=2,402)

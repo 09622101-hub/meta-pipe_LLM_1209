@@ -1,0 +1,81 @@
+---
+title: "Meta-analysis Manuscript Title"
+author:
+  - name: "Author Name"
+    affiliations:
+      - name: "Institution"
+        department: "Department"
+    orcid: "0000-0000-0000-0000"
+    corresponding: true
+    email: "author@example.com"
+date: last-modified
+abstract: |
+  Background: ...
+  Methods: ...
+  Results: ...
+  Conclusions: ...
+keywords: [meta-analysis, systematic review]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+  docx:
+    toc: true
+    number-sections: true
+  typst:
+    toc: true
+    number-sections: true
+    columns: 1
+    margin:
+      x: 1in
+      y: 1in
+    papersize: us-letter
+    mainfont: "New Computer Modern"
+    fontsize: 11pt
+    include-in-header:
+      text: |
+        // Quarto emits captioned tables as figures of kind "quarto-float-tbl", not `table`.
+        // Unbreakable, a long table piles its overflow rows on top of each other at the page foot.
+        #show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+        #show figure.where(kind: table): set block(breakable: true)
+        // Justified text in narrow cells spreads words apart; keep cells ragged and compact.
+        #show table: set par(justify: false)
+        #show table: set text(size: 9pt, hyphenate: false)
+bibliography: references.bib
+csl: style.csl
+---
+
+{{< include 00_abstract.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include 01_introduction.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include 02_methods.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include 03_results.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include 04_discussion.qmd >}}
+
+{{< include tables.qmd >}}
+
+{{< include figures_legends.qmd >}}
+
+# Supplementary Material {.unnumbered}
+
+{{< include _generated/ai_use_disclosure.md >}}
+
+{{< include _generated/supplement_snippets.md >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

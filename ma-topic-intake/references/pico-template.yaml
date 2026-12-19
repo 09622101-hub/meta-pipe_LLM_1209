@@ -1,0 +1,72 @@
+population:
+  description: ""
+  age_range: ""
+  condition: ""
+intervention:
+  description: ""
+comparison:
+  description: ""
+outcomes:
+  primary:
+    - name: ""
+      type: ""
+      unit: ""
+  secondary: []
+setting:
+  timeframe: ""
+  geography: ""
+study_types:
+  include: []
+  exclude: []
+analysis_type:
+  preliminary: ""          # pairwise | nma_candidate
+  confirmed: ""            # pairwise | nma | pooled_proportion | narrative
+  confirmation_stage: ""   # stage at which confirmed (e.g., "03_screening" or "05_extraction")
+  rationale: ""
+  single_arm_proportion: ""  # estimated % of single-arm studies
+  transitivity_plausible: "" # yes | uncertain | no
+  network_connected: ""      # yes | no | unknown
+# --- Prospective protocol registration (complete BEFORE Stage 02 search) ---
+registration:
+  status: ""                 # registered | pending | not_registered
+  registry: ""               # PROSPERO | OSF | INPLASY | none
+  id: ""                     # e.g. CRD42026XXXXXX
+  date: ""                   # YYYY-MM-DD (if not_registered, disclose in Methods & Limitations)
+# --- Estimand (fill before the search; see ma-end-to-end/references/methods-best-practices.md) ---
+# Pre-specify WHAT the pooled number estimates, so model choice follows the question.
+# Phillippo DM, et al. Res Synth Methods 2025, doi:10.1017/rsm.2025.2;
+# Remiro-Azócar A, et al. Res Synth Methods 2026, doi:10.1017/rsm.2026.10107.
+estimand:
+  target_population: ""      # population the result should apply to (e.g. "trial populations" or a named target)
+  summary_measure: ""        # RR | OR | HR | RD | MD | SMD | sens/spec; marginal or conditional
+  intercurrent_events: ""    # ICH E9(R1) strategy: treatment policy | hypothetical | composite | while on treatment
+  scale_of_interpretation: "" # relative effect | absolute risk per 1,000 (baseline risk source: "")
+  mid:                       # minimal important difference, used for Bayesian P(beyond MID) and Core GRADE
+    value: ""
+    source: ""               # published anchor / guideline panel / clinician survey
+  pre_specified_effect_modifiers: []  # used for the exchangeability plot and meta-regression
+# --- Methods contract (checked by ma-end-to-end/scripts/methods_gate.py at Stages 01, 05-08, 10) ---
+# Fill before the search. Later stages are checked against it: time points chosen by this rule,
+# effects read against these MIDs, harms reported, restricted populations tracked.
+analysis_plan:
+  reference: ""              # NMA: reference treatment (usual care / placebo / standard regimen)
+  outcomes:                  # one entry per outcome
+    - name: ""
+      measure: ""            # MD | SMD | OR | RR | HR | RD
+      mid: ""                # value on the effect scale (ratio MID e.g. 1.25), or `none` with mid_reason
+      mid_source: ""         # citation for the MID
+  timepoints:                # outcomes measured repeatedly: windows + one selection rule
+    applicable: true         # false (with reason) when there is one fixed assessment, e.g. pCR at surgery
+    windows: []              # NAME:LOW-HIGH:TARGET in weeks, e.g. ["short:0-13:13", "mid:13-26:26"]
+    rule: closest            # closest | earliest | latest assessment to the window target
+    sensitivity_rules: []    # e.g. [earliest]: rerun to show whether timing changes the answer
+    reason: ""
+  harms_outcomes: []         # adverse-event outcomes to report (or `none` with harms_reason)
+  restrictions: []           # study-level columns marking restricted populations, e.g. [diabetes_only]
+  software: ""               # main packages; exact versions go in the Methods
+# --- Evidence-certainty framework ---
+certainty:
+  framework: "Core GRADE"    # Core GRADE (BMJ 2025) | GRADE | CINeMA (NMA)
+  nma_conclusions: "minimally contextualised"  # categories vs the reference, not SUCRA headlines
+  rob_tool: ""               # RoB 2 | ROBINS-I V2 | ROBINS-E | QUADAS-3 | QUADAS-C
+  rob_me: true               # ROB-ME (or ROB-MEN for NMA) for missing evidence
