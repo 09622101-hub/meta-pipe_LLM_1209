@@ -13,6 +13,6 @@ outcomes:
   secondary: [calibration_slope_bias, rank_correlation, direction_agreement, effect_size_ratio_overestimation, subgroup_accuracy_gap]
 study_designs: [validation_study, replication_with_human_benchmark, message_rating_prediction]
 registration:
-  status: pending
+  status: deferred_by_user_2026-12-20
   recommended: OSF
   note: "Cross-domain methods question; PROSPERO only if narrowed to health outcomes"
