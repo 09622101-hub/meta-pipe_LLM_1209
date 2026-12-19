@@ -1,0 +1,6 @@
+effect_id,study,domain,method,metric_type,r,n_paired_units,fisher_z,se_z,ci95_lo_r,ci95_hi_r,weight_pct_primary_reml_all5,weight_pct_one_per_study_reml
+E01,Sheeran et al. 2024 Study 1 text messages,health,calibrated,Pearson,0.84,38,1.2212,0.169,0.7113,0.9142,18.16,28.96
+E02,Sheeran et al. 2024 Study 2 ads text-only,health,calibrated,Pearson,0.53,202,0.5901,0.0709,0.4229,0.6225,20.31,
+E03,Sheeran et al. 2024 Study 2 ads text+image,health,calibrated,Pearson,0.83,202,1.1881,0.0709,0.7815,0.8685,20.31,
+E09,Dillion et al. 2023 moral scenarios,other,calibrated,Pearson*,0.95,464,1.8318,0.0466,0.9403,0.9582,20.61,35.51
+E10,Ashokkumar/Hewitt working paper experimental effects overall,other,persona,Pearson*,0.85,476,1.2562,0.046,0.823,0.8732,20.61,35.53
