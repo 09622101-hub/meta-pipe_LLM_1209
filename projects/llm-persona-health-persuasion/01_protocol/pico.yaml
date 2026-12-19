@@ -1,0 +1,18 @@
+project: llm-persona-health-persuasion
+title: "Accuracy of large language model persona simulation in predicting human responses to persuasive messages and experimental effects: a cross-domain meta-analysis"
+population:
+  human_reference: "Human participants in message/experimental studies (any age/domain)"
+  domains: [health_communication, politics, marketing_consumer, psychology_social, economics, other]
+  prespecified_subgroup: health_communication
+index_test:
+  llm_simulation: "LLM persona/role simulation, silicon sampling, synthetic respondents, agent simulation, or calibrated prediction seeded with human ratings"
+  moderators: [persona_richness, calibration_seeding, model_family, model_generation, temperature, prompt_disclosure]
+comparator: "Observed human responses/effects in same messages/experiments"
+outcomes:
+  primary: "Correlation (Fisher z) between LLM-predicted and human-observed message ratings / experimental effects"
+  secondary: [calibration_slope_bias, rank_correlation, direction_agreement, effect_size_ratio_overestimation, subgroup_accuracy_gap]
+study_designs: [validation_study, replication_with_human_benchmark, message_rating_prediction]
+registration:
+  status: pending
+  recommended: OSF
+  note: "Cross-domain methods question; PROSPERO only if narrowed to health outcomes"

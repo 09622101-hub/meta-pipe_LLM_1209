@@ -1,0 +1,11 @@
+{
+  "project": "llm-persona-health-persuasion",
+  "stage": "01_protocol",
+  "created": "2026-12-20",
+  "registration": {
+    "status": "pending",
+    "recommended": "OSF",
+    "alternative": "PROSPERO if health-communication scope narrowed"
+  },
+  "quality_mode": "strict"
+}

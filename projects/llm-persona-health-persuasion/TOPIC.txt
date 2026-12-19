@@ -1,0 +1,4 @@
+Cross-domain meta-analysis of LLM persona/role simulation predicting message persuasion and experimental effects
+跨領域 LLM 角色模擬預測「訊息說服／實驗效果」統合分析（健康傳播為預設次群組）
+Health communication is a prespecified subgroup.
+Created: 2026-12-20 (Stage 00-01)
