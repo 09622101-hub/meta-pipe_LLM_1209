@@ -260,10 +260,11 @@ D4 sampling/runs, D5 outcome/analysis (including selective/maximum reporting),
 D6 flow/timing — as Low / Some concerns / High, with a separate applicability
 judgement for the health-communication question. No summary score is computed.
 Planned formal assessment is independent dual human assessment with support
-quotes from full text. **Formal-v1 execution:** risk of bias has **not yet
-been assessed for the 36 included studies**; the earlier pilot judgements
-(single-agent, abstract-level, 7 studies) are superseded and are not carried
-forward as formal-v1 results.
+quotes from full text. **Formal-v1 execution:** all 36 included studies were
+assessed in a **single machine (AI) first pass** (3 batches, support paraphrase
++ locator per domain in `05_extraction/formal-v1/rob-assessments.csv`),
+**pending human verification** — not dual human assessment. Earlier pilot
+judgements are superseded.
 
 ### 2.6 Effect measures
 
@@ -469,11 +470,32 @@ NR = not reported in extraction. Health flag as coded in extraction; only 3 stud
 
 ### 3.3 Risk of bias
 
-Not yet assessed for the 33 formal-v1 included studies (see §2.5). No
-risk-of-bias sensitivity analysis is therefore reported. Recurring
-selective-reporting signals noted during extraction (best model/prompt/cell
-headlines, alignment partly built in by calibration rules) must be captured
-by the planned dual human assessment rather than treated as judgements here.
+All 36 included studies were assessed with the adapted QUADAS-like tool
+(§2.5) in a single machine first pass, **pending human verification**
+(`05_extraction/rob-table.md`; per-domain support locators in
+`05_extraction/formal-v1/rob-assessments.csv`). Overall: **Low risk 0,
+Some concerns 12, High risk 24**. By domain (Low / Some / High): D1 human
+benchmark 4/16/16, D2 model/version 2/30/4, D3 prompt/persona 0/31/5,
+D4 sampling/runs 0/35/1, D5 outcome/analysis 3/24/9, D6 flow/timing 6/26/4.
+No study was Low risk overall. The commonest High-risk driver was D1:
+published human benchmarks that may be in model training data, without
+held-out/novel stimuli or contamination discussion. D2–D4 were dominated by
+Some concerns from unreported model snapshot/temperature, prompt verbatim/
+preregistration, and run-to-run variability/refusals — reporting gaps, not
+demonstrated bias. D5 High risk reflected selective/best-cell reporting and
+correlations without paired-unit *n* or confidence intervals. Applicability
+for the health-communication question was Low concern for the 3 health
+studies and High concern for the 33 non-health studies (applicability, not
+quality). Because assessment is machine-only and unverified, no
+risk-of-bias sensitivity analysis is reported; dual human verification is
+required before these judgements are treated as final.
+
+![Figure 3 RoB traffic light](figures/figure3-rob-traffic-light.svg)
+
+**Figure 3.** Risk-of-bias traffic-light plot, 36 included studies
+(adapted QUADAS-like D1–D6 + overall; machine assessment pending human
+verification). PNG/PDF: `figures/figure3-rob-traffic-light.png`,
+`figures/figure3-rob-traffic-light.pdf`.
 
 ### 3.4 Individual study results (Fisher-z-ready effects)
 
@@ -664,8 +686,9 @@ rerun is pending, so PRISMA totals are provisional. (3) **No poolable
 evidence base.** Only 5 Fisher-z-ready effects from 2 studies, with dependent
 pairs, preclude pooling and all subgroup/moderator tests; narrative synthesis
 of heterogeneous accuracy metrics cannot substitute for a prespecified
-quantitative synthesis of non-correlation outcomes. (4) **Risk of bias not
-yet assessed** for the 36 included studies. (5) **Health evidence is sparse**
+quantitative synthesis of non-correlation outcomes. (4) **Risk of bias machine-assessed only**
+for the 36 included studies (Low 0, Some concerns 12, High 24), pending dual
+human verification. (5) **Health evidence is sparse**
 (3/36 studies; one correlation study, calibrated), limiting directness for
 health-communication and heated-tobacco applications. (6) English/Chinese
 language restriction and the E4 eligibility borderline (24 full-text
@@ -724,7 +747,7 @@ not person+machine dual screening); assess Fisher-z poolability and decide
 against pooling; and draft/update this manuscript from the project files.
 AI outputs are drafts requiring human verification: the calibration check
 and verification of screening decisions and extracted values are outstanding,
-risk of bias has not been assessed for the 36 included studies, and the
+risk of bias was machine-assessed for the 36 included studies pending human verification, and the
 manuscript is labelled FORMAL-V1 DRAFT — MACHINE-SCREENED, PROVISIONAL, NOT
 FOR SUBMISSION OR CITATION for those reasons. No AI system is an author;
 responsibility for the review's methods, data and conclusions rests with the
@@ -770,7 +793,7 @@ asserted; no reference details beyond project records are claimed here.
 *End of formal-v1 draft. Next steps: retrieve the 13 missing reports
 (institutional access for 1); human calibration check and verification of
 screening/extraction; OpenAlex/DBLP supplementary rerun and ACM search;
-lock and register protocol (OSF); dual human risk-of-bias assessment;
+lock and register protocol (OSF); dual human verification of machine risk-of-bias assessment;
 prespecified synthesis for non-correlation accuracy metrics; re-assess
 pooling only if ≥3 independent Fisher-z-ready studies become available.*
 
