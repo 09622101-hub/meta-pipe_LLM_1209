@@ -1,4 +1,4 @@
-# Accuracy of large language model persona simulation in predicting human responses to persuasive messages and experimental effects: a cross-domain meta-analysis
+# Accuracy of large language model persona simulation in predicting human responses to persuasive messages and experimental effects: a cross-domain systematic review with narrative synthesis
 
 ## FORMAL-V1 DRAFT — MACHINE-SCREENED, PROVISIONAL, NOT FOR SUBMISSION OR CITATION
 
@@ -40,11 +40,7 @@ simulation is accurate enough to inform message pretesting, including in
 health communication, is unclear, and headline correlations may not
 generalise across domains, methods or population subgroups.
 
-**Objectives.** To estimate, cross-domain with health communication as a
-prespecified subgroup, the correlation between LLM-simulated/predicted and
-human-observed responses to the same persuasive messages or experimental
-manipulations, and to test simulation type (persona simulation vs calibrated
-prediction) as a prespecified moderator.
+**Objectives.** To systematically review, cross-domain with health communication as a prespecified subgroup, how accurately LLM-simulated/predicted responses match human-observed responses to the same persuasive messages or experimental manipulations, and to compare simulation types (persona simulation vs calibrated prediction) narratively.
 
 **Methods (formal-v1, provisional).** Empirical validation studies comparing
 LLM persona simulation, silicon sampling, synthetic respondents, LLM agents
@@ -56,8 +52,7 @@ from persona simulation throughout. The formal-v1 full-text segment comprised
 searching. Full-text screening and extraction were single-pass machine (AI)
 procedures with source locators, pending human calibration and verification.
 Pearson correlations with an identifiable paired-unit denominator were
-designated Fisher-z-ready; pooling was prespecified only with at least three
-independent studies.
+designated Fisher-z-ready; pooling was prespecified only with at least three independent studies; that threshold was not met, so synthesis is narrative.
 
 **Results (formal-v1, provisional).** Of 89 reports sought for retrieval, 16
 were not retrieved (4 awaiting an institutional-access decision and 12
@@ -88,8 +83,7 @@ magnitude (in one polarized-discourse study, *d*=6.34 simulated vs 1.27
 human, approximately fivefold), with outright direction reversals in a
 minority of studies.
 
-**Conclusions (formal-v1, provisional).** The formal-v1 evidence does not
-support a pooled estimate of LLM persona-simulation accuracy, calibrated-
+**Conclusions (formal-v1, provisional).** This systematic review with narrative synthesis does not support a pooled meta-analytic estimate, because only 2 studies reported Fisher-z-ready correlations and accuracy metrics were heterogeneous across the 33 included studies. The evidence does not support a pooled estimate of LLM persona-simulation accuracy, calibrated-
 prediction accuracy or health-communication accuracy: each contrast rests on
 a single Fisher-z-ready study, and health evidence comprises only three
 included studies. The defensible headline is qualitative — direction is
@@ -101,7 +95,7 @@ for any quantitative claim.
 
 **Keywords:** large language model; persona simulation; silicon sampling;
 synthetic respondents; calibrated prediction; perceived message effectiveness;
-health communication; meta-analysis; Fisher z; PRISMA 2020
+health communication; systematic review; narrative synthesis; PRISMA 2020
 
 ---
 
