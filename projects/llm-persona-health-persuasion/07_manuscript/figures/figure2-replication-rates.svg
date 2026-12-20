@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="35" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold">Figure 2. Replication rates in large-scale LLM simulation programmes</text>
+<line x1="80" y1="430.0" x2="860" y2="430.0" stroke="#ddd"/><text x="70" y="435.0" text-anchor="end" font-family="sans-serif" font-size="14">0%</text>
+<line x1="80" y1="356.0" x2="860" y2="356.0" stroke="#ddd"/><text x="70" y="361.0" text-anchor="end" font-family="sans-serif" font-size="14">20%</text>
+<line x1="80" y1="282.0" x2="860" y2="282.0" stroke="#ddd"/><text x="70" y="287.0" text-anchor="end" font-family="sans-serif" font-size="14">40%</text>
+<line x1="80" y1="208.0" x2="860" y2="208.0" stroke="#ddd"/><text x="70" y="213.0" text-anchor="end" font-family="sans-serif" font-size="14">60%</text>
+<line x1="80" y1="134.0" x2="860" y2="134.0" stroke="#ddd"/><text x="70" y="139.0" text-anchor="end" font-family="sans-serif" font-size="14">80%</text>
+<line x1="80" y1="60.0" x2="860" y2="60.0" stroke="#ddd"/><text x="70" y="65.0" text-anchor="end" font-family="sans-serif" font-size="14">100%</text>
+<rect x="111.2" y="161.01" width="93.6" height="268.99" fill="#4C78A8"/>
+<text x="158.0" y="153.01" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">72.7%</text>
+<text x="158.0" y="455" text-anchor="middle" font-family="sans-serif" font-size="13">Cui et al. GPT-4</text>
+<text x="158.0" y="473" text-anchor="middle" font-family="sans-serif" font-size="13">main effects</text>
+<rect x="267.2" y="260.90999999999997" width="93.6" height="169.09" fill="#E45756"/>
+<text x="314.0" y="252.90999999999997" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">45.7%</text>
+<text x="314.0" y="455" text-anchor="middle" font-family="sans-serif" font-size="13">Cui et al. GPT-4</text>
+<text x="314.0" y="473" text-anchor="middle" font-family="sans-serif" font-size="13">interaction</text>
+<rect x="423.2" y="148.8" width="93.6" height="281.2" fill="#4C78A8"/>
+<text x="470.0" y="140.8" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">76%</text>
+<text x="470.0" y="455" text-anchor="middle" font-family="sans-serif" font-size="13">Yeykelis et al.</text>
+<text x="470.0" y="473" text-anchor="middle" font-family="sans-serif" font-size="13">main effects</text>
+<rect x="579.2" y="330.1" width="93.6" height="99.9" fill="#E45756"/>
+<text x="626.0" y="322.1" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">27%</text>
+<text x="626.0" y="455" text-anchor="middle" font-family="sans-serif" font-size="13">Yeykelis et al.</text>
+<text x="626.0" y="473" text-anchor="middle" font-family="sans-serif" font-size="13">interaction</text>
+<rect x="735.2" y="430.0" width="93.6" height="2" fill="#999"/>
+<text x="782.0" y="422.0" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">0%</text>
+<text x="782.0" y="455" text-anchor="middle" font-family="sans-serif" font-size="13">Yoo et al. standard prompt</text>
+<text x="782.0" y="473" text-anchor="middle" font-family="sans-serif" font-size="13">(consumer)</text>
+</svg>
