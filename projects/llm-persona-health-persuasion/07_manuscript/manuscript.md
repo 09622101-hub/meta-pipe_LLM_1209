@@ -4,7 +4,7 @@
 
 > **Status (read first).** This draft updates the earlier pilot with the
 > formal-v1 full-text segment (20 December 2026): 89 reports sought for
-> retrieval, 16 not retrieved, 73 assessed, 40 excluded and **33 studies
+> retrieval, 13 not retrieved, 76 assessed, 40 excluded and **36 studies
 > included**. It is **not** a final systematic-review report. Full-text
 > screening was a **single AI (machine) pass in 8 parallel batches — not
 > independent dual human screening and not person+machine dual screening**;
@@ -15,7 +15,7 @@
 > ACM Digital Library was not searched, the OpenAlex/DBLP supplementary
 > rerun is pending, 16 reports were not retrieved, and **registration is
 > deferred** (OSF recommended; none submitted). **No pooled correlation is
-> reported**: only 5 Fisher-z-ready effects from 2 studies were available.
+> reported**: 6 Fisher-z-ready effects from 3 studies were available; pooling still not reported (k=3, heterogeneous strata).
 > Earlier pilot counts (30 screened, 17 included) and pilot pooled
 > estimates are superseded and must not be cited. Structure follows
 > PRISMA 2020; AI use is disclosed under RAISE principles.
@@ -24,7 +24,7 @@
 **Protocol files:** `01_protocol/` · **Screening:**
 `03_screening/formal-v1/ft-screening/ft-screening-report.md` ·
 **Extraction:** `05_extraction/formal-v1/extraction.csv` (99 effect rows,
-33 studies) · **Analysis:** `06_analysis/formal-v1/results.md`,
+36 studies) · **Analysis:** `06_analysis/formal-v1/results.md`,
 `fisher-z-ready-effects.csv`
 
 ---
@@ -54,10 +54,10 @@ procedures with source locators, pending human calibration and verification.
 Pearson correlations with an identifiable paired-unit denominator were
 designated Fisher-z-ready; pooling was prespecified only with at least three independent studies; that threshold was not met, so synthesis is narrative, reported following the SWiM (Synthesis Without Meta-analysis) guideline (Campbell et al., BMJ 2020).
 
-**Results (formal-v1, provisional).** Of 89 reports sought for retrieval, 16
-were not retrieved (4 awaiting an institutional-access decision and 12
+**Results (formal-v1, provisional).** Of 89 reports sought for retrieval, 13
+were not retrieved (1 supplementary-only Cui published version awaiting main text and 12
 preprint-only reports without a legal open-access copy found), 73 were
-assessed for eligibility, 40 were excluded and **33 studies were included**.
+assessed for eligibility, 40 were excluded and **36 studies were included**.
 The commonest exclusion reason was no persuasion or experimental-effect
 outcome (n=24), followed by not an empirical primary study (n=7), no human
 comparator (n=5), different stimuli (n=2) and LLM-as-persuader (n=2).
@@ -83,7 +83,7 @@ magnitude (in one polarized-discourse study, *d*=6.34 simulated vs 1.27
 human, approximately fivefold), with outright direction reversals in a
 minority of studies.
 
-**Conclusions (formal-v1, provisional).** This systematic review with narrative synthesis does not support a pooled meta-analytic estimate, because only 2 studies reported Fisher-z-ready correlations and accuracy metrics were heterogeneous across the 33 included studies. The evidence does not support a pooled estimate of LLM persona-simulation accuracy, calibrated-
+**Conclusions (formal-v1, provisional).** This systematic review with narrative synthesis does not support a pooled meta-analytic estimate, because only 3 studies reported Fisher-z-ready correlations and accuracy metrics were heterogeneous across the 36 included studies. The evidence does not support a pooled estimate of LLM persona-simulation accuracy, calibrated-
 prediction accuracy or health-communication accuracy: each contrast rests on
 a single Fisher-z-ready study, and health evidence comprises only three
 included studies. The defensible headline is qualitative — direction is
@@ -371,10 +371,10 @@ PRISMA full-text segment (machine-screened; **provisional, not final**):
 | Stage | n |
 |---|---:|
 | Reports sought for retrieval | 89 (61 formal-v1 + 28 supplementary) |
-| Reports not retrieved | 16 (4 pending institutional-access decision + 12 no legal open-access copy found) |
-| Reports assessed for eligibility | 73 (68 full text + 5 record-type/abstract) |
+| Reports not retrieved | 13 (1 supplementary-only + 12 no legal open-access copy found) |
+| Reports assessed for eligibility | 76 (71 full text + 5 record-type/abstract) |
 | Reports excluded | 40 |
-| **Studies included** | **33** (24 formal-v1 + 9 supplementary) |
+| **Studies included** | **36** (24 formal-v1 + 12 supplementary) |
 
 ![PRISMA 2020 flow diagram (formal-v1, provisional)](figures/prisma-2020-flow.svg)
 
@@ -384,9 +384,9 @@ machine-screened; 20 December 2026). Formal database records: Embase
 exports), deduplicated to 2,836, plus 21 PubMed-only records = 2,857
 screened, 2,796 excluded at title/abstract, 61 sought. Supplementary
 searching/backward citation contributed 2,864 new records screened,
-2,836 excluded and 28 sought. Combined: 5,721 screened, 89 sought, 16
-not retrieved, 73 assessed, 40 excluded (E4 24, E5 7, E2 5, E3 2, E1 2)
-and 33 included. Counts are provisional pending human calibration,
+2,836 excluded and 28 sought. Combined: 5,721 screened, 89 sought, 13
+not retrieved, 76 assessed, 40 excluded (E4 24, E5 7, E2 5, E3 2, E1 2)
+and 36 included. Counts are provisional pending human calibration,
 retrieval of the 16 missing reports, ACM Digital Library searching and
 the OpenAlex/DBLP supplementary rerun. PNG and PDF versions:
 `figures/prisma-2020-flow.png`, `figures/prisma-2020-flow.pdf`.
@@ -770,3 +770,6 @@ lock and register protocol (OSF); dual human risk-of-bias assessment;
 prespecified synthesis for non-correlation accuracy metrics; re-assess
 pooling only if ≥3 independent Fisher-z-ready studies become available.*
 
+
+
+<!-- Update 2026-12-20 supplement: Ashokkumar et al. Nature 2026 (SUPP0003, r=0.85, 469 effects, Fisher-z-ready), Xiong et al. 2025 tourism (SUPP0026) and Zhang et al. 2026 operations (SUPP0004) included after NTU retrieval; Cui et al. Nature Computational Science file was supplementary information only, main text still not retrieved, preprint already included counted once. Included 36, not retrieved 13, assessed 76, extraction 102 rows. Pooling reassessed: 3 Fisher-z-ready studies meet numeric threshold but strata remain single-study and heterogeneous, so narrative synthesis retained per SWiM. -->
