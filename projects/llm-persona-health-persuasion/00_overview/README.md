@@ -1,6 +1,6 @@
 # llm-persona-health-persuasion
 
-Cross-domain meta-analysis: How accurately do LLM persona/role simulations
+Cross-domain systematic review (SWiM, no pooling): How accurately do LLM persona/role simulations
 (silicon sampling, synthetic respondents, calibrated prediction) predict human
 responses to persuasive messages and experimental effects?
 Health communication is a prespecified subgroup.

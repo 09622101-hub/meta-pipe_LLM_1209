@@ -13,7 +13,7 @@
 > review lead's calibration check (50 title/abstract excludes plus
 > include/maybe verification) is outstanding. PRISMA totals are provisional:
 > ACM Digital Library was not searched, the OpenAlex/DBLP supplementary
-> rerun is pending, 16 reports were not retrieved, and **registration is
+> rerun is pending, 13 reports were not retrieved, and **registration is
 > deferred** (OSF recommended; none submitted). **No pooled correlation is
 > reported**: 6 Fisher-z-ready effects from 3 studies were available; pooling still not reported (k=3, heterogeneous strata).
 > Earlier pilot counts (30 screened, 17 included) and pilot pooled
@@ -23,7 +23,7 @@
 **Date of formal-v1 draft:** 20 December 2026
 **Protocol files:** `01_protocol/` · **Screening:**
 `03_screening/formal-v1/ft-screening/ft-screening-report.md` ·
-**Extraction:** `05_extraction/formal-v1/extraction.csv` (99 effect rows,
+**Extraction:** `05_extraction/formal-v1/extraction.csv` (102 effect rows,
 36 studies) · **Analysis:** `06_analysis/formal-v1/results.md`,
 `fisher-z-ready-effects.csv`
 
@@ -64,7 +64,7 @@ comparator (n=5), different stimuli (n=2) and LLM-as-persuader (n=2).
 Included studies used agent simulation (n=14), persona simulation (n=11),
 calibrated prediction (n=5), silicon sampling (n=2) or an unclear/direct
 prediction design (n=1); only **3 addressed health communication**.
-Extraction yielded 99 effect rows. Only **5 effects from 2 studies** were
+Extraction yielded 102 effect rows. Only **6 effects from 3 studies** were
 Fisher-z-ready: Sheeran et al. 2024 (calibrated, health; *r*=0.84 across 38
 text messages and *r*=0.53 text-only / 0.83 text-plus-image across 202
 advertisements, the latter pair dependent) and Wang & Zhu (persona,
@@ -72,7 +72,7 @@ non-health; *r*=0.803 and 0.875 across 9 scenario cells each, dependent, with
 alignment partly built in by directional calibration rules). Because one
 effect per study leaves k=2 — one calibrated/health and one persona/
 non-health — **no pooled correlation, subgroup test or moderator test is
-reported**. Accuracy in the 33 studies was predominantly reported as
+reported**. Accuracy in the 36 studies was predominantly reported as
 replication/direction rates and both-arm effect sizes rather than
 correlations: main-effect replication ranged from 0% under a standard
 silicon-sampling prompt in consumer research to approximately 73–76% in
@@ -88,7 +88,7 @@ prediction accuracy or health-communication accuracy: each contrast rests on
 a single Fisher-z-ready study, and health evidence comprises only three
 included studies. The defensible headline is qualitative — direction is
 often replicated, magnitude is often exaggerated, and interaction effects
-replicate poorly. Retrieval of the 16 missing reports, human calibration and
+replicate poorly. Retrieval of the 13 missing reports, human calibration and
 verification, completion of the remaining searches, registration, and a
 prespecified synthesis for non-correlation accuracy metrics are prerequisites
 for any quantitative claim.
@@ -243,7 +243,7 @@ selective-reporting signals; funding/conflicts as reported.
 
 **Formal-v1 execution:** single-pass machine extraction with mandatory
 locators (PDF page/table/figure or HTML section) into
-`05_extraction/formal-v1/extraction.csv`: **99 effect rows from the 33
+`05_extraction/formal-v1/extraction.csv`: **102 effect rows from the 36
 included studies** (headline plus distinct secondary effects; not every model
 variant). Not-reported values were coded NR and no paired-unit *n* was
 inferred. This is **not dual extraction**; human verification of numeric
@@ -261,7 +261,7 @@ D6 flow/timing — as Low / Some concerns / High, with a separate applicability
 judgement for the health-communication question. No summary score is computed.
 Planned formal assessment is independent dual human assessment with support
 quotes from full text. **Formal-v1 execution:** risk of bias has **not yet
-been assessed for the 33 included studies**; the earlier pilot judgements
+been assessed for the 36 included studies**; the earlier pilot judgements
 (single-agent, abstract-level, 7 studies) are superseded and are not carried
 forward as formal-v1 results.
 
@@ -316,7 +316,7 @@ metrics, chance-corrected agreement, Spearman correlations without a numeric
 value, Pearson *r* without paired-unit *n*, or psychometric reliability
 correlations that must not be pooled with experimental-effect accuracy;
 these are synthesised narratively. Pilot pooled estimates were not mixed
-into formal-v1. Any future pooling requires retrieval of the 16 missing
+into formal-v1. Any future pooling requires retrieval of the 13 missing
 reports, author clarification of paired-unit denominators, and a prespecified
 approach for non-correlation accuracy metrics.
 
@@ -334,10 +334,10 @@ Compliance with the nine SWiM items in formal-v1 is as follows.
 | 3. Synthesis method | Narrative synthesis structured by the groups in item 1: within each metric group, effects are tabulated (Table 1, Table 2, Figure 2), ranges and patterns described, and direction/magnitude agreement with the human benchmark summarised qualitatively. No vote counting based solely on statistical significance was used; direction-of-effect summaries are accompanied by magnitude information where reported. |
 | 4. Criteria for prioritising results | Headline effects were prioritised prespecified: Fisher-z-ready correlations first, then large-scale replication programmes, then both-arm effect-size comparisons. Best-model/best-prompt/best-cell results reported by primary studies were flagged as selective-reporting signals rather than prioritised. Health-communication studies were prioritised for the prespecified subgroup regardless of metric type. |
 | 5. Investigation of heterogeneity | Heterogeneity was investigated narratively across simulation type, domain, outcome type, modality (e.g. text-only vs text-plus-image), model family/generation and persona richness/calibration seeding. No subgroup difference or moderator test is reported, because each Fisher-z-ready stratum contains a single study; heterogeneity findings are therefore descriptive (e.g. main-effect replication 0-76%, interaction replication 27-46%). |
-| 6. Certainty of evidence | No formal certainty rating is assigned in formal-v1 (see \u00a72.8). Any applied claim would be very low certainty owing to machine screening/extraction pending human verification, 16 unretrieved reports, incomplete searching, deferred registration, sparse health evidence (3/33 studies) and absence of a pooled estimate. A formal adapted GRADE-like assessment per SWiM item 6 is required before submission. |
+| 6. Certainty of evidence | No formal certainty rating is assigned in formal-v1 (see \u00a72.8). Any applied claim would be very low certainty owing to machine screening/extraction pending human verification, 13 unretrieved reports, incomplete searching, deferred registration, sparse health evidence (3/36 studies) and absence of a pooled estimate. A formal adapted GRADE-like assessment per SWiM item 6 is required before submission. |
 | 7. Data presentation methods | PRISMA 2020 flow diagram (Figure 1), study characteristics table (Table 1), effect-metric summary table (Table 2) and replication-rate figure (Figure 2). Individual Fisher-z-ready effects are tabulated with paired-unit denominators (\u00a73.4); no forest plot is presented because no pooling was performed. |
 | 8. Reporting results | Results are reported by synthesis group with effect ranges, direction and magnitude patterns, and explicit statement that no pooled correlation, subgroup test or moderator test is reported (\u00a73.5). Dependent effects within studies are identified and not treated as independent. |
-| 9. Limitations of the synthesis | Narrative synthesis cannot estimate average accuracy or test subgroup differences; metric heterogeneity, selective reporting of correlations (2/33 studies), dependent effects and sparse health evidence limit comparability. These limitations are stated in \u00a74.4 and preclude quantitative claims beyond triage-level interpretation. |
+| 9. Limitations of the synthesis | Narrative synthesis cannot estimate average accuracy or test subgroup differences; metric heterogeneity, selective reporting of correlations (3/36 studies), dependent effects and sparse health evidence limit comparability. These limitations are stated in \u00a74.4 and preclude quantitative claims beyond triage-level interpretation. |
 
 
 ### 2.8 Certainty of evidence
@@ -347,7 +347,7 @@ certainty summary is presented in the formal review it will be labelled an
 adapted GRADE-like judgement (risk of bias, inconsistency via prediction
 interval width, indirectness/applicability, imprecision, reporting bias) with
 rationale per domain. No certainty rating is assigned in formal-v1; machine
-screening/extraction without human verification, 16 unretrieved reports,
+screening/extraction without human verification, 13 unretrieved reports,
 incomplete searching, deferred registration and the absence of any pooled
 estimate would plainly place any applied claim at very low certainty.
 
@@ -387,7 +387,7 @@ searching/backward citation contributed 2,864 new records screened,
 2,836 excluded and 28 sought. Combined: 5,721 screened, 89 sought, 13
 not retrieved, 76 assessed, 40 excluded (E4 24, E5 7, E2 5, E3 2, E1 2)
 and 36 included. Counts are provisional pending human calibration,
-retrieval of the 16 missing reports, ACM Digital Library searching and
+retrieval of the 13 missing reports, ACM Digital Library searching and
 the OpenAlex/DBLP supplementary rerun. PNG and PDF versions:
 `figures/prisma-2020-flow.png`, `figures/prisma-2020-flow.pdf`.
 
@@ -399,7 +399,7 @@ human comparator 5; E3 different stimuli 2; E1 LLM-as-persuader 2; E8
 language 0. The NEJM AI report on cognitive biases in synthetic clinician
 respondents (DOI 10.1056/AIcs2400639), available only as an abstract, was
 excluded under E4: cognitive-bias differences are not message-persuasion or
-experimental-effect prediction accuracy. The 16 unretrieved reports include
+experimental-effect prediction accuracy. The 13 unretrieved reports include
 4 awaiting an institutional-access decision that are potentially pivotal for
 pooling (including the published versions corresponding to included
 preprints) and 12 mostly preprint-only reports; several look potentially
@@ -411,19 +411,19 @@ not finalised here.
 
 ### 3.2 Study characteristics
 
-The 33 included studies comprised agent simulation (n=14), persona simulation
-(n=11), calibrated prediction seeded with human ratings (n=5), silicon
+The 36 included studies comprised agent simulation (n=15), persona simulation
+(n=13), calibrated prediction seeded with human ratings (n=5), silicon
 sampling (n=2) and one unclear/direct outcome-prediction design. Only three
 addressed health communication: Sheeran et al. 2024 (vaping-prevention
 messages, calibrated), Das et al. (COVID-19 public-messaging conjoint,
 persona) and Wadi & Ma (choice-trained models including vaccine/food-label
-datasets, calibrated). Extraction produced 99 effect rows with locators;
+datasets, calibrated). Extraction produced 102 effect rows with locators;
 every included study contributed at least one row. Full characteristics
 (model/version, persona richness, prompts, human samples) are in
 `05_extraction/formal-v1/extraction.csv` and require human verification
 before tabulation in a final report.
 
-**Table 1.** Characteristics of the 33 included studies (formal-v1, provisional, machine-extracted; human verification pending).
+**Table 1.** Characteristics of the 36 included studies (formal-v1, provisional, machine-extracted; human verification pending).
 
 | ID | Study | Year | Domain | Health | Simulation type | LLM model(s) | Human N | Effect rows | Fisher-z ready |
 |---|---|---:|---|---|---|---|---:|---:|---|
@@ -461,6 +461,10 @@ before tabulation in a final report.
 | M0764 | Pilli & Nallur individual prediction (headline) | 2026 | psychology | no | agent_simulation | GPT-4.1; GPT-4.1 (HL2 human-likeness prompt) | 1100 | 4 | no |
 | M0720 | Rieger & Roesler Exp1 (Logg replication) | 2026 | psychology | no | agent_simulation | ChatGPT agent mode (GPT 5.1) | 202 | 2 | no |
 
+| SUPP0003 | Ashokkumar et al. 2026 Nature | 2026 | social_science_experiments | no | persona_simulation | GPT-4 | 119330 | 1 | yes |
+| SUPP0026 | Xiong et al. 2025 tourism | 2025 | tourism_marketing | no | persona_simulation | GPT-3.5-turbo | NR | 1 | no |
+| SUPP0004 | Zhang et al. 2026 operations | 2026 | operations_management | no | agent_simulation | multiple LLMs | NR | 1 | no |
+
 NR = not reported in extraction. Health flag as coded in extraction; only 3 studies were health communication (Sheeran, Das, Wadi & Ma).
 
 ### 3.3 Risk of bias
@@ -480,8 +484,9 @@ by the planned dual human assessment rather than treated as judgements here.
 | Sheeran et al. 2024 | Health / calibrated | Advertisements, text-plus-image input | 0.83 | 202 ads (dependent with text-only) |
 | Wang & Zhu | Non-health (public service) / persona | Scenario-mean alignment, trust | 0.803 | 9 scenario cells |
 | Wang & Zhu | Non-health (public service) / persona | Scenario-mean alignment, intention | 0.875 | 9 scenario cells (dependent) |
+| Ashokkumar et al. 2026 | Non-health (social science) / persona | Treatment-effect prediction, 70 experiments | 0.85 | 469 effects |
 
-Where Pearson *r* with paired-unit *n* is reported at all (2/33 studies), it
+Where Pearson *r* with paired-unit *n* is reported at all (3/36 studies), it
 is high but imprecise and design-dependent: Sheeran's accuracy depended on
 calibration seeding and on image input (*r*=0.53 vs 0.83 for the same
 advertisements), and Wang & Zhu's alignment was partly built in by
@@ -500,7 +505,7 @@ persona-vs-calibrated and health-vs-other contrasts would each rest on a
 single study. Reporting a pooled *r* under these conditions would be false
 precision; the earlier pilot pool is superseded and must not be cited.
 
-The modal accuracy evidence across the 33 studies is instead
+The modal accuracy evidence across the 36 studies is instead
 replication/direction rates and both-arm effect sizes, and it is consistent:
 **direction is often replicated, magnitude is often exaggerated, and
 interaction effects replicate poorly.** Main-effect replication ranged from
@@ -516,7 +521,7 @@ a COVID-19 messaging conjoint reported a qualitatively very strong Spearman
 association without a numeric coefficient, and choice-trained models reduced
 part-worth error by 12–99% across datasets without reporting *r*.
 
-**Table 2.** Summary of 99 extracted effect rows by accuracy metric type (formal-v1, provisional).
+**Table 2.** Summary of 102 extracted effect rows by accuracy metric type (formal-v1, provisional).
 
 | Metric type | Effect rows | Studies contributing* | Interpretation |
 |---|---:|---|---|
@@ -527,7 +532,7 @@ part-worth error by 12–99% across datasets without reporting *r*.
 | Classification accuracy / kappa / MCC | 7 | — | Task-specific, not comparable across studies |
 | Rank / similarity (Spearman, cosine) | 6 | incl. Das COVID-19 conjoint | Qualitative strong association, no numeric r for health |
 | Other (MAE, %, qualitative) | 11 | — | Heterogeneous, narrative synthesis only |
-| **Total** | **99** | **33 studies** | |
+| **Total** | **102** | **36 studies** | |
 
 *Metric coding from extraction.csv accuracy_metric field, grouped for summary; rows are dependent within studies.
 
@@ -547,7 +552,7 @@ calibrated study (Sheeran). Neither stratum can be pooled.
 
 Not assessable quantitatively (no pool; k<10 Fisher-z-ready studies). The
 larger suspected bias is within-study selective reporting and
-selection-into-poolability: only 2 of 33 studies report Pearson *r* with a
+selection-into-poolability: only 3 of 36 studies report Pearson *r* with a
 paired-unit denominator, and those correlations are high, whereas the wider
 extracted evidence (replication rates, both-arm magnitudes, reversals) is
 substantially less favourable. A synthesis pooling only conveniently
@@ -556,7 +561,7 @@ reported correlations would overstate accuracy.
 ### 3.8 Certainty of evidence
 
 Not rated (see §2.8). Machine screening/extraction pending human
-verification, 16 unretrieved reports, incomplete searching (ACM unsearched;
+verification, 13 unretrieved reports, incomplete searching (ACM unsearched;
 OpenAlex/DBLP rerun pending), deferred registration, three health studies
 and the absence of any pooled estimate would place any applied claim at very
 low certainty.
@@ -565,18 +570,18 @@ low certainty.
 
 ### 4.1 Summary of formal-v1 evidence
 
-Formal-v1 replaced the pilot's convenience set with 33 included studies and
-99 extracted effect rows — and, in doing so, removed the basis for the
-pilot's headline pooled correlations. Only two studies report Fisher-z-ready
+Formal-v1 replaced the pilot's convenience set with 36 included studies and
+102 extracted effect rows — and, in doing so, removed the basis for the
+pilot's headline pooled correlations. Only three studies report Fisher-z-ready
 correlations, one calibrated/health (Sheeran) and one persona/non-health
 (Wang & Zhu, nine scenario cells, alignment partly built in), so no pooled,
-subgroup or moderator estimate is defensible. What the 33 studies do show,
+subgroup or moderator estimate is defensible. What the 36 studies do show,
 consistently, is a pattern: simulated effects usually point in the human
 direction, frequently exaggerate human magnitudes (up to approximately
 fivefold in one both-arm comparison), and replicate interaction effects far
 less often (27–46%) than main effects (up to 73–76% in the largest
 programmes, 0% under a standard consumer silicon-sampling prompt). Health
-communication remains thin (3/33 studies) and, for correlation accuracy,
+communication remains thin (3/36 studies) and, for correlation accuracy,
 rests on a single calibrated study whose accuracy fell from *r*=0.83–0.84 to
 0.53 when advertisements were presented text-only. Accuracy in this
 literature is a property of a method × domain × modality × subgroup
@@ -652,17 +657,16 @@ pass with locators — not independent dual human screening/extraction and not
 person+machine dual screening. The review lead's calibration check (50
 title/abstract excludes plus include/maybe verification) and human
 verification of extracted values are outstanding and may change counts and
-effects. (2) **Incomplete retrieval and searching.** Sixteen of 89 reports
-were not retrieved (4 awaiting institutional access, potentially pivotal for
-pooling; 12 mostly preprint-only, several possibly eligible from abstracts);
+effects. (2) **Incomplete retrieval and searching.** Thirteen of 89 reports
+were not retrieved (1 awaiting institutional access — Cui et al. main text, supplementary information only retrieved; 12 mostly preprint-only, several possibly eligible from abstracts);
 ACM Digital Library was not searched and the OpenAlex/DBLP supplementary
 rerun is pending, so PRISMA totals are provisional. (3) **No poolable
 evidence base.** Only 5 Fisher-z-ready effects from 2 studies, with dependent
 pairs, preclude pooling and all subgroup/moderator tests; narrative synthesis
 of heterogeneous accuracy metrics cannot substitute for a prespecified
 quantitative synthesis of non-correlation outcomes. (4) **Risk of bias not
-yet assessed** for the 33 included studies. (5) **Health evidence is sparse**
-(3/33 studies; one correlation study, calibrated), limiting directness for
+yet assessed** for the 36 included studies. (5) **Health evidence is sparse**
+(3/36 studies; one correlation study, calibrated), limiting directness for
 health-communication and heated-tobacco applications. (6) English/Chinese
 language restriction and the E4 eligibility borderline (24 full-text
 exclusions) may exclude relevant validation designs. (7) Registration is
@@ -673,14 +677,14 @@ of the review.
 
 ### 4.5 Conclusions
 
-Across 33 included studies, LLM simulation of human responses to persuasive
+Across 36 included studies, LLM simulation of human responses to persuasive
 messages and experimental manipulations often replicates effect direction,
 frequently exaggerates effect magnitude, and replicates interaction effects
 poorly — but formal-v1 finds **no defensible pooled correlation** for persona
 simulation, calibrated prediction or health communication, because only two
 studies report Fisher-z-ready correlations and each prespecified contrast
 rests on one of them. The single health correlation study is calibrated
-prediction, not persona role-play. Retrieval of the 16 missing reports,
+prediction, not persona role-play. Retrieval of the 13 missing reports,
 human calibration/verification, completion of the remaining searches,
 registration, dual human risk-of-bias assessment and a prespecified
 synthesis for non-correlation accuracy metrics are required before any
@@ -720,7 +724,7 @@ not person+machine dual screening); assess Fisher-z poolability and decide
 against pooling; and draft/update this manuscript from the project files.
 AI outputs are drafts requiring human verification: the calibration check
 and verification of screening decisions and extracted values are outstanding,
-risk of bias has not been assessed for the 33 included studies, and the
+risk of bias has not been assessed for the 36 included studies, and the
 manuscript is labelled FORMAL-V1 DRAFT — MACHINE-SCREENED, PROVISIONAL, NOT
 FOR SUBMISSION OR CITATION for those reasons. No AI system is an author;
 responsibility for the review's methods, data and conclusions rests with the
@@ -741,7 +745,7 @@ conclusions, registration, protocol, funding, competing interests and
 data/code availability are reported above. Items that cannot yet be completed
 — final upstream PRISMA counts (a provisional flow diagram is
 included as Figure 1), excluded full-text list
-finalised after human calibration, risk-of-bias results for the 33 studies,
+finalised after human calibration, risk-of-bias results for the 36 studies,
 formal certainty rating, complete verified reference list and registration
 number — are explicitly flagged as pending rather than omitted silently.
 
@@ -757,14 +761,14 @@ reports cited for transparency: VirTLab chapter, *Adaptive Instructional
 Systems* proceedings, DOI 10.1007/978-3-031-92970-0_20; Cognitive Biases and
 Artificial Intelligence, *NEJM AI*, DOI 10.1056/AIcs2400639 (abstract only).
 Methods: Page et al. PRISMA 2020 statement, *BMJ* 2021;372:n71. Campbell M et al. Synthesis without meta-analysis (SWiM) in systematic reviews: reporting guideline. *BMJ* 2020;368:l6890.
-Full bibliographic details for all 33 included studies are in the extraction
+Full bibliographic details for all 36 included studies are in the extraction
 file and must be verified against full texts before a final reference list is
 asserted; no reference details beyond project records are claimed here.
 
 ---
 
-*End of formal-v1 draft. Next steps: retrieve the 16 missing reports
-(institutional access for 4); human calibration check and verification of
+*End of formal-v1 draft. Next steps: retrieve the 13 missing reports
+(institutional access for 1); human calibration check and verification of
 screening/extraction; OpenAlex/DBLP supplementary rerun and ACM search;
 lock and register protocol (OSF); dual human risk-of-bias assessment;
 prespecified synthesis for non-correlation accuracy metrics; re-assess
@@ -772,4 +776,3 @@ pooling only if ≥3 independent Fisher-z-ready studies become available.*
 
 
 
-<!-- Update 2026-12-20 supplement: Ashokkumar et al. Nature 2026 (SUPP0003, r=0.85, 469 effects, Fisher-z-ready), Xiong et al. 2025 tourism (SUPP0026) and Zhang et al. 2026 operations (SUPP0004) included after NTU retrieval; Cui et al. Nature Computational Science file was supplementary information only, main text still not retrieved, preprint already included counted once. Included 36, not retrieved 13, assessed 76, extraction 102 rows. Pooling reassessed: 3 Fisher-z-ready studies meet numeric threshold but strata remain single-study and heterogeneous, so narrative synthesis retained per SWiM. -->

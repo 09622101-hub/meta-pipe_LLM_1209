@@ -1,4 +1,4 @@
-**Table 1.** Characteristics of the 33 included studies (formal-v1, provisional, machine-extracted; human verification pending).
+**Table 1.** Characteristics of the 36 included studies (formal-v1, provisional, machine-extracted; human verification pending).
 
 | ID | Study | Year | Domain | Health | Simulation type | LLM model(s) | Human N | Effect rows | Fisher-z ready |
 |---|---|---:|---|---|---|---|---:|---:|---|
@@ -37,3 +37,7 @@
 | M0720 | Rieger & Roesler Exp1 (Logg replication) | 2026 | psychology | no | agent_simulation | ChatGPT agent mode (GPT 5.1) | 202 | 2 | no |
 
 NR = not reported in extraction. Health flag as coded in extraction; only 3 studies were health communication (Sheeran, Das, Wadi & Ma).
+
+| SUPP0003 | Ashokkumar et al. 2026 Nature | 2026 | social_science_experiments | no | persona_simulation | GPT-4 | 119330 | 1 | yes |
+| SUPP0026 | Xiong et al. 2025 tourism | 2025 | tourism_marketing | no | persona_simulation | GPT-3.5-turbo | NR | 1 | no |
+| SUPP0004 | Zhang et al. 2026 operations | 2026 | operations_management | no | agent_simulation | multiple LLMs | NR | 1 | no |

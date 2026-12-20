@@ -1,4 +1,4 @@
-**Table 2.** Summary of 99 extracted effect rows by accuracy metric type (formal-v1, provisional).
+**Table 2.** Summary of 102 extracted effect rows by accuracy metric type (formal-v1, provisional).
 
 | Metric type | Effect rows | Studies contributing* | Interpretation |
 |---|---:|---|---|
@@ -9,6 +9,6 @@
 | Classification accuracy / kappa / MCC | 7 | — | Task-specific, not comparable across studies |
 | Rank / similarity (Spearman, cosine) | 6 | incl. Das COVID-19 conjoint | Qualitative strong association, no numeric r for health |
 | Other (MAE, %, qualitative) | 11 | — | Heterogeneous, narrative synthesis only |
-| **Total** | **99** | **33 studies** | |
+| **Total** | **102** | **36 studies** | |
 
 *Metric coding from extraction.csv accuracy_metric field, grouped for summary; rows are dependent within studies.
