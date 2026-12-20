@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="852" font-family="sans-serif">
+<text x="10" y="20" font-size="14">Risk of bias (adapted QUADAS-like, machine assessment pending human verification) — Low 0, Some 12, High 24</text>
+<text x="520" y="45" text-anchor="middle" font-size="11">D1</text>
+<text x="570" y="45" text-anchor="middle" font-size="11">D2</text>
+<text x="620" y="45" text-anchor="middle" font-size="11">D3</text>
+<text x="670" y="45" text-anchor="middle" font-size="11">D4</text>
+<text x="720" y="45" text-anchor="middle" font-size="11">D5</text>
+<text x="770" y="45" text-anchor="middle" font-size="11">D6</text>
+<text x="820" y="45" text-anchor="middle" font-size="11">Overall</text>
+<text x="500" y="74" text-anchor="end" font-size="10">M0061 Unal Eyi &amp; Zhuang</text>
+<circle cx="520" cy="70" r="9" fill="#f2c200"/><text x="520" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="70" r="9" fill="#f2c200"/><text x="570" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="70" r="9" fill="#f2c200"/><text x="620" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="70" r="9" fill="#f2c200"/><text x="670" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="70" r="9" fill="#f2c200"/><text x="720" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="70" r="9" fill="#f2c200"/><text x="770" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="70" r="9" fill="#f2c200"/><text x="820" y="74" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="96" text-anchor="end" font-size="10">SUPP0019 Bojic et al.</text>
+<circle cx="520" cy="92" r="9" fill="#2e9e5b"/><text x="520" y="96" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="570" cy="92" r="9" fill="#f2c200"/><text x="570" y="96" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="92" r="9" fill="#f2c200"/><text x="620" y="96" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="92" r="9" fill="#f2c200"/><text x="670" y="96" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="92" r="9" fill="#f2c200"/><text x="720" y="96" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="92" r="9" fill="#2e9e5b"/><text x="770" y="96" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="92" r="9" fill="#f2c200"/><text x="820" y="96" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="118" text-anchor="end" font-size="10">M0885 Ozpinar &amp; Ozpinar 2026</text>
+<circle cx="520" cy="114" r="9" fill="#f2c200"/><text x="520" y="118" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="114" r="9" fill="#f2c200"/><text x="570" y="118" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="114" r="9" fill="#f2c200"/><text x="620" y="118" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="114" r="9" fill="#f2c200"/><text x="670" y="118" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="114" r="9" fill="#d64541"/><text x="720" y="118" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="114" r="9" fill="#f2c200"/><text x="770" y="118" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="114" r="9" fill="#d64541"/><text x="820" y="118" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="140" text-anchor="end" font-size="10">M1845 Doudkin et al.</text>
+<circle cx="520" cy="136" r="9" fill="#f2c200"/><text x="520" y="140" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="136" r="9" fill="#d64541"/><text x="570" y="140" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="620" cy="136" r="9" fill="#f2c200"/><text x="620" y="140" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="136" r="9" fill="#f2c200"/><text x="670" y="140" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="136" r="9" fill="#d64541"/><text x="720" y="140" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="136" r="9" fill="#f2c200"/><text x="770" y="140" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="136" r="9" fill="#d64541"/><text x="820" y="140" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="162" text-anchor="end" font-size="10">SUPP0005 Aher et al.</text>
+<circle cx="520" cy="158" r="9" fill="#d64541"/><text x="520" y="162" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="158" r="9" fill="#f2c200"/><text x="570" y="162" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="158" r="9" fill="#f2c200"/><text x="620" y="162" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="158" r="9" fill="#f2c200"/><text x="670" y="162" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="158" r="9" fill="#f2c200"/><text x="720" y="162" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="158" r="9" fill="#d64541"/><text x="770" y="162" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="820" cy="158" r="9" fill="#d64541"/><text x="820" y="162" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="184" text-anchor="end" font-size="10">SUPP0020 Chen et al.</text>
+<circle cx="520" cy="180" r="9" fill="#d64541"/><text x="520" y="184" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="180" r="9" fill="#f2c200"/><text x="570" y="184" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="180" r="9" fill="#f2c200"/><text x="620" y="184" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="180" r="9" fill="#f2c200"/><text x="670" y="184" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="180" r="9" fill="#f2c200"/><text x="720" y="184" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="180" r="9" fill="#d64541"/><text x="770" y="184" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="820" cy="180" r="9" fill="#d64541"/><text x="820" y="184" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="206" text-anchor="end" font-size="10">M0370 Chen et al.</text>
+<circle cx="520" cy="202" r="9" fill="#d64541"/><text x="520" y="206" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="202" r="9" fill="#f2c200"/><text x="570" y="206" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="202" r="9" fill="#f2c200"/><text x="620" y="206" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="202" r="9" fill="#f2c200"/><text x="670" y="206" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="202" r="9" fill="#f2c200"/><text x="720" y="206" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="202" r="9" fill="#d64541"/><text x="770" y="206" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="820" cy="202" r="9" fill="#d64541"/><text x="820" y="206" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="228" text-anchor="end" font-size="10">M0949 Donkers &amp; Ziegler</text>
+<circle cx="520" cy="224" r="9" fill="#f2c200"/><text x="520" y="228" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="224" r="9" fill="#d64541"/><text x="570" y="228" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="620" cy="224" r="9" fill="#d64541"/><text x="620" y="228" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="670" cy="224" r="9" fill="#f2c200"/><text x="670" y="228" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="224" r="9" fill="#f2c200"/><text x="720" y="228" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="224" r="9" fill="#f2c200"/><text x="770" y="228" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="224" r="9" fill="#d64541"/><text x="820" y="228" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="250" text-anchor="end" font-size="10">M1639 Bickley et al.</text>
+<circle cx="520" cy="246" r="9" fill="#d64541"/><text x="520" y="250" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="246" r="9" fill="#f2c200"/><text x="570" y="250" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="246" r="9" fill="#f2c200"/><text x="620" y="250" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="246" r="9" fill="#f2c200"/><text x="670" y="250" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="246" r="9" fill="#f2c200"/><text x="720" y="250" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="246" r="9" fill="#f2c200"/><text x="770" y="250" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="246" r="9" fill="#d64541"/><text x="820" y="250" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="272" text-anchor="end" font-size="10">M0992 Lu et al.</text>
+<circle cx="520" cy="268" r="9" fill="#d64541"/><text x="520" y="272" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="268" r="9" fill="#f2c200"/><text x="570" y="272" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="268" r="9" fill="#f2c200"/><text x="620" y="272" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="268" r="9" fill="#f2c200"/><text x="670" y="272" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="268" r="9" fill="#d64541"/><text x="720" y="272" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="268" r="9" fill="#f2c200"/><text x="770" y="272" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="268" r="9" fill="#d64541"/><text x="820" y="272" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="294" text-anchor="end" font-size="10">M1689 Han et al.</text>
+<circle cx="520" cy="290" r="9" fill="#d64541"/><text x="520" y="294" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="290" r="9" fill="#d64541"/><text x="570" y="294" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="620" cy="290" r="9" fill="#f2c200"/><text x="620" y="294" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="290" r="9" fill="#f2c200"/><text x="670" y="294" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="290" r="9" fill="#f2c200"/><text x="720" y="294" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="290" r="9" fill="#d64541"/><text x="770" y="294" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="820" cy="290" r="9" fill="#d64541"/><text x="820" y="294" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="316" text-anchor="end" font-size="10">M1952 Shapira et al.</text>
+<circle cx="520" cy="312" r="9" fill="#f2c200"/><text x="520" y="316" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="312" r="9" fill="#f2c200"/><text x="570" y="316" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="312" r="9" fill="#f2c200"/><text x="620" y="316" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="312" r="9" fill="#f2c200"/><text x="670" y="316" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="312" r="9" fill="#d64541"/><text x="720" y="316" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="312" r="9" fill="#f2c200"/><text x="770" y="316" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="312" r="9" fill="#d64541"/><text x="820" y="316" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="338" text-anchor="end" font-size="10">M2184 Xuan et al.</text>
+<circle cx="520" cy="334" r="9" fill="#f2c200"/><text x="520" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="334" r="9" fill="#f2c200"/><text x="570" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="334" r="9" fill="#f2c200"/><text x="620" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="334" r="9" fill="#f2c200"/><text x="670" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="334" r="9" fill="#f2c200"/><text x="720" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="334" r="9" fill="#f2c200"/><text x="770" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="334" r="9" fill="#f2c200"/><text x="820" y="338" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="360" text-anchor="end" font-size="10">SUPP0022 Chen et al.</text>
+<circle cx="520" cy="356" r="9" fill="#d64541"/><text x="520" y="360" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="356" r="9" fill="#f2c200"/><text x="570" y="360" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="356" r="9" fill="#f2c200"/><text x="620" y="360" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="356" r="9" fill="#f2c200"/><text x="670" y="360" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="356" r="9" fill="#f2c200"/><text x="720" y="360" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="356" r="9" fill="#f2c200"/><text x="770" y="360" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="356" r="9" fill="#d64541"/><text x="820" y="360" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="382" text-anchor="end" font-size="10">M1236 M1236 algorithm aversion</text>
+<circle cx="520" cy="378" r="9" fill="#d64541"/><text x="520" y="382" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="378" r="9" fill="#f2c200"/><text x="570" y="382" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="378" r="9" fill="#f2c200"/><text x="620" y="382" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="378" r="9" fill="#f2c200"/><text x="670" y="382" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="378" r="9" fill="#f2c200"/><text x="720" y="382" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="378" r="9" fill="#f2c200"/><text x="770" y="382" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="378" r="9" fill="#d64541"/><text x="820" y="382" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="404" text-anchor="end" font-size="10">M0996 Cherep et al. 2026</text>
+<circle cx="520" cy="400" r="9" fill="#f2c200"/><text x="520" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="400" r="9" fill="#f2c200"/><text x="570" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="400" r="9" fill="#f2c200"/><text x="620" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="400" r="9" fill="#f2c200"/><text x="670" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="400" r="9" fill="#2e9e5b"/><text x="720" y="404" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="770" cy="400" r="9" fill="#f2c200"/><text x="770" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="400" r="9" fill="#f2c200"/><text x="820" y="404" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="426" text-anchor="end" font-size="10">M1987 Das et al. 2025</text>
+<circle cx="520" cy="422" r="9" fill="#f2c200"/><text x="520" y="426" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="422" r="9" fill="#d64541"/><text x="570" y="426" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="620" cy="422" r="9" fill="#f2c200"/><text x="620" y="426" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="422" r="9" fill="#f2c200"/><text x="670" y="426" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="422" r="9" fill="#d64541"/><text x="720" y="426" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="422" r="9" fill="#f2c200"/><text x="770" y="426" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="422" r="9" fill="#d64541"/><text x="820" y="426" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="448" text-anchor="end" font-size="10">SUPP0009 Cui et al. 2024 preprint</text>
+<circle cx="520" cy="444" r="9" fill="#d64541"/><text x="520" y="448" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="444" r="9" fill="#f2c200"/><text x="570" y="448" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="444" r="9" fill="#f2c200"/><text x="620" y="448" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="444" r="9" fill="#f2c200"/><text x="670" y="448" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="444" r="9" fill="#f2c200"/><text x="720" y="448" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="444" r="9" fill="#f2c200"/><text x="770" y="448" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="444" r="9" fill="#d64541"/><text x="820" y="448" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="470" text-anchor="end" font-size="10">SUPP0002 Sheeran et al. 2024</text>
+<circle cx="520" cy="466" r="9" fill="#2e9e5b"/><text x="520" y="470" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="570" cy="466" r="9" fill="#f2c200"/><text x="570" y="470" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="466" r="9" fill="#f2c200"/><text x="620" y="470" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="466" r="9" fill="#f2c200"/><text x="670" y="470" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="466" r="9" fill="#f2c200"/><text x="720" y="470" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="466" r="9" fill="#2e9e5b"/><text x="770" y="470" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="466" r="9" fill="#f2c200"/><text x="820" y="470" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="492" text-anchor="end" font-size="10">M0720 Rieger &amp; Roesler</text>
+<circle cx="520" cy="488" r="9" fill="#d64541"/><text x="520" y="492" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="488" r="9" fill="#f2c200"/><text x="570" y="492" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="488" r="9" fill="#f2c200"/><text x="620" y="492" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="488" r="9" fill="#f2c200"/><text x="670" y="492" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="488" r="9" fill="#f2c200"/><text x="720" y="492" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="488" r="9" fill="#f2c200"/><text x="770" y="492" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="488" r="9" fill="#d64541"/><text x="820" y="492" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="514" text-anchor="end" font-size="10">M2009 Yoo et al.</text>
+<circle cx="520" cy="510" r="9" fill="#d64541"/><text x="520" y="514" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="510" r="9" fill="#f2c200"/><text x="570" y="514" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="510" r="9" fill="#d64541"/><text x="620" y="514" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="670" cy="510" r="9" fill="#f2c200"/><text x="670" y="514" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="510" r="9" fill="#d64541"/><text x="720" y="514" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="510" r="9" fill="#f2c200"/><text x="770" y="514" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="510" r="9" fill="#d64541"/><text x="820" y="514" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="536" text-anchor="end" font-size="10">PUB018 Yeykelis et al.</text>
+<circle cx="520" cy="532" r="9" fill="#f2c200"/><text x="520" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="532" r="9" fill="#2e9e5b"/><text x="570" y="536" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="620" cy="532" r="9" fill="#f2c200"/><text x="620" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="532" r="9" fill="#f2c200"/><text x="670" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="532" r="9" fill="#f2c200"/><text x="720" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="532" r="9" fill="#f2c200"/><text x="770" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="532" r="9" fill="#f2c200"/><text x="820" y="536" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="558" text-anchor="end" font-size="10">SUPP0015 Kolluri et al.</text>
+<circle cx="520" cy="554" r="9" fill="#f2c200"/><text x="520" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="554" r="9" fill="#f2c200"/><text x="570" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="554" r="9" fill="#f2c200"/><text x="620" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="554" r="9" fill="#f2c200"/><text x="670" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="554" r="9" fill="#f2c200"/><text x="720" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="554" r="9" fill="#2e9e5b"/><text x="770" y="558" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="554" r="9" fill="#f2c200"/><text x="820" y="558" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="580" text-anchor="end" font-size="10">SUPP0025 Wadi &amp; Ma</text>
+<circle cx="520" cy="576" r="9" fill="#f2c200"/><text x="520" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="576" r="9" fill="#f2c200"/><text x="570" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="576" r="9" fill="#f2c200"/><text x="620" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="576" r="9" fill="#f2c200"/><text x="670" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="576" r="9" fill="#f2c200"/><text x="720" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="576" r="9" fill="#f2c200"/><text x="770" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="576" r="9" fill="#f2c200"/><text x="820" y="580" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="602" text-anchor="end" font-size="10">M0764 Pilli &amp; Nallur 2026</text>
+<circle cx="520" cy="598" r="9" fill="#2e9e5b"/><text x="520" y="602" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="570" cy="598" r="9" fill="#f2c200"/><text x="570" y="602" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="598" r="9" fill="#f2c200"/><text x="620" y="602" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="598" r="9" fill="#f2c200"/><text x="670" y="602" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="598" r="9" fill="#f2c200"/><text x="720" y="602" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="598" r="9" fill="#2e9e5b"/><text x="770" y="602" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="598" r="9" fill="#f2c200"/><text x="820" y="602" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="624" text-anchor="end" font-size="10">M1798 Sreedhar et al. 2025</text>
+<circle cx="520" cy="620" r="9" fill="#d64541"/><text x="520" y="624" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="620" r="9" fill="#f2c200"/><text x="570" y="624" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="620" r="9" fill="#f2c200"/><text x="620" y="624" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="620" r="9" fill="#d64541"/><text x="670" y="624" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="720" cy="620" r="9" fill="#d64541"/><text x="720" y="624" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="620" r="9" fill="#f2c200"/><text x="770" y="624" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="620" r="9" fill="#d64541"/><text x="820" y="624" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="646" text-anchor="end" font-size="10">M2038 Wang &amp; Zhu 2026</text>
+<circle cx="520" cy="642" r="9" fill="#f2c200"/><text x="520" y="646" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="642" r="9" fill="#f2c200"/><text x="570" y="646" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="642" r="9" fill="#d64541"/><text x="620" y="646" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="670" cy="642" r="9" fill="#f2c200"/><text x="670" y="646" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="642" r="9" fill="#d64541"/><text x="720" y="646" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="642" r="9" fill="#f2c200"/><text x="770" y="646" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="642" r="9" fill="#d64541"/><text x="820" y="646" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="668" text-anchor="end" font-size="10">M2675 Filippas et al. 2024</text>
+<circle cx="520" cy="664" r="9" fill="#d64541"/><text x="520" y="668" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="664" r="9" fill="#f2c200"/><text x="570" y="668" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="664" r="9" fill="#f2c200"/><text x="620" y="668" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="664" r="9" fill="#f2c200"/><text x="670" y="668" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="664" r="9" fill="#f2c200"/><text x="720" y="668" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="664" r="9" fill="#f2c200"/><text x="770" y="668" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="664" r="9" fill="#d64541"/><text x="820" y="668" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="690" text-anchor="end" font-size="10">PUB019 Wali &amp; Tayyab 2026</text>
+<circle cx="520" cy="686" r="9" fill="#f2c200"/><text x="520" y="690" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="686" r="9" fill="#2e9e5b"/><text x="570" y="690" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="620" cy="686" r="9" fill="#f2c200"/><text x="620" y="690" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="686" r="9" fill="#f2c200"/><text x="670" y="690" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="686" r="9" fill="#2e9e5b"/><text x="720" y="690" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="770" cy="686" r="9" fill="#f2c200"/><text x="770" y="690" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="686" r="9" fill="#f2c200"/><text x="820" y="690" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="712" text-anchor="end" font-size="10">SUPP0016 Polachek et al. 2024</text>
+<circle cx="520" cy="708" r="9" fill="#d64541"/><text x="520" y="712" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="708" r="9" fill="#f2c200"/><text x="570" y="712" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="708" r="9" fill="#f2c200"/><text x="620" y="712" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="708" r="9" fill="#f2c200"/><text x="670" y="712" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="708" r="9" fill="#f2c200"/><text x="720" y="712" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="708" r="9" fill="#f2c200"/><text x="770" y="712" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="708" r="9" fill="#d64541"/><text x="820" y="712" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="734" text-anchor="end" font-size="10">M0828 Donkers &amp; Ziegler 2026</text>
+<circle cx="520" cy="730" r="9" fill="#f2c200"/><text x="520" y="734" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="730" r="9" fill="#f2c200"/><text x="570" y="734" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="730" r="9" fill="#d64541"/><text x="620" y="734" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="670" cy="730" r="9" fill="#f2c200"/><text x="670" y="734" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="730" r="9" fill="#f2c200"/><text x="720" y="734" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="730" r="9" fill="#2e9e5b"/><text x="770" y="734" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="730" r="9" fill="#d64541"/><text x="820" y="734" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="756" text-anchor="end" font-size="10">M1123 Zhang et al. 2026 (AEM)</text>
+<circle cx="520" cy="752" r="9" fill="#f2c200"/><text x="520" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="752" r="9" fill="#f2c200"/><text x="570" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="752" r="9" fill="#f2c200"/><text x="620" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="752" r="9" fill="#f2c200"/><text x="670" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="752" r="9" fill="#f2c200"/><text x="720" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="752" r="9" fill="#f2c200"/><text x="770" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="752" r="9" fill="#f2c200"/><text x="820" y="756" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="778" text-anchor="end" font-size="10">M1817 Alekseenko et al. 2025</text>
+<circle cx="520" cy="774" r="9" fill="#d64541"/><text x="520" y="778" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="774" r="9" fill="#f2c200"/><text x="570" y="778" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="774" r="9" fill="#f2c200"/><text x="620" y="778" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="774" r="9" fill="#f2c200"/><text x="670" y="778" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="774" r="9" fill="#f2c200"/><text x="720" y="778" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="774" r="9" fill="#f2c200"/><text x="770" y="778" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="774" r="9" fill="#d64541"/><text x="820" y="778" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="800" text-anchor="end" font-size="10">SUPP0003 Ashokkumar et al. 2026</text>
+<circle cx="520" cy="796" r="9" fill="#2e9e5b"/><text x="520" y="800" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="570" cy="796" r="9" fill="#f2c200"/><text x="570" y="800" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="796" r="9" fill="#f2c200"/><text x="620" y="800" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="796" r="9" fill="#f2c200"/><text x="670" y="800" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="796" r="9" fill="#2e9e5b"/><text x="720" y="800" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="770" cy="796" r="9" fill="#2e9e5b"/><text x="770" y="800" text-anchor="middle" font-size="10" fill="white">+</text>
+<circle cx="820" cy="796" r="9" fill="#f2c200"/><text x="820" y="800" text-anchor="middle" font-size="10" fill="black">!</text>
+<text x="500" y="822" text-anchor="end" font-size="10">SUPP0026 Xiong et al. 2025</text>
+<circle cx="520" cy="818" r="9" fill="#d64541"/><text x="520" y="822" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="570" cy="818" r="9" fill="#f2c200"/><text x="570" y="822" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="818" r="9" fill="#f2c200"/><text x="620" y="822" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="670" cy="818" r="9" fill="#f2c200"/><text x="670" y="822" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="818" r="9" fill="#d64541"/><text x="720" y="822" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="770" cy="818" r="9" fill="#f2c200"/><text x="770" y="822" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="818" r="9" fill="#d64541"/><text x="820" y="822" text-anchor="middle" font-size="10" fill="white">x</text>
+<text x="500" y="844" text-anchor="end" font-size="10">SUPP0004 Zhang et al. 2026 operations</text>
+<circle cx="520" cy="840" r="9" fill="#f2c200"/><text x="520" y="844" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="570" cy="840" r="9" fill="#f2c200"/><text x="570" y="844" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="620" cy="840" r="9" fill="#d64541"/><text x="620" y="844" text-anchor="middle" font-size="10" fill="white">x</text>
+<circle cx="670" cy="840" r="9" fill="#f2c200"/><text x="670" y="844" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="720" cy="840" r="9" fill="#f2c200"/><text x="720" y="844" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="770" cy="840" r="9" fill="#f2c200"/><text x="770" y="844" text-anchor="middle" font-size="10" fill="black">!</text>
+<circle cx="820" cy="840" r="9" fill="#d64541"/><text x="820" y="844" text-anchor="middle" font-size="10" fill="white">x</text>
+</svg>
