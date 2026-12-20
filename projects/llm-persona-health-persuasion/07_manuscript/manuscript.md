@@ -52,7 +52,7 @@ from persona simulation throughout. The formal-v1 full-text segment comprised
 searching. Full-text screening and extraction were single-pass machine (AI)
 procedures with source locators, pending human calibration and verification.
 Pearson correlations with an identifiable paired-unit denominator were
-designated Fisher-z-ready; pooling was prespecified only with at least three independent studies; that threshold was not met, so synthesis is narrative.
+designated Fisher-z-ready; pooling was prespecified only with at least three independent studies; that threshold was not met, so synthesis is narrative, reported following the SWiM (Synthesis Without Meta-analysis) guideline (Campbell et al., BMJ 2020).
 
 **Results (formal-v1, provisional).** Of 89 reports sought for retrieval, 16
 were not retrieved (4 awaiting an institutional-access decision and 12
@@ -95,7 +95,7 @@ for any quantitative claim.
 
 **Keywords:** large language model; persona simulation; silicon sampling;
 synthetic respondents; calibrated prediction; perceived message effectiveness;
-health communication; systematic review; narrative synthesis; PRISMA 2020
+health communication; systematic review; narrative synthesis; SWiM; PRISMA 2020
 
 ---
 
@@ -319,6 +319,26 @@ these are synthesised narratively. Pilot pooled estimates were not mixed
 into formal-v1. Any future pooling requires retrieval of the 16 missing
 reports, author clarification of paired-unit denominators, and a prespecified
 approach for non-correlation accuracy metrics.
+
+#### Synthesis without meta-analysis (SWiM) reporting
+
+Because no pooled estimate is reported, synthesis and its reporting follow
+the SWiM guideline (Campbell M et al. Synthesis without meta-analysis
+(SWiM) in systematic reviews: reporting guideline. *BMJ* 2020;368:l6890).
+Compliance with the nine SWiM items in formal-v1 is as follows.
+
+| SWiM item | How addressed in this review |
+|---|---|
+| 1. Grouping studies for synthesis | Studies/effects grouped prespecified by simulation type (persona simulation vs calibrated prediction vs agent simulation vs silicon sampling) and domain (health communication vs other); secondarily by accuracy metric type (correlation, replication/direction rate, both-arm effect size, agreement/error metrics; Table 2). Grouping rationale: simulation type and domain are the hypothesised effect modifiers; metric type determines comparability. |
+| 2. Standardised metric and transformation | Pearson *r* with paired-unit *n* was the prespecified standardised metric, Fisher-z transformed for any pooling. No transformation was applied to non-correlation metrics: replication rates, both-arm *d*/mean differences and agreement statistics are reported in their original units and were not converted to *r*, because conversion assumptions (e.g. from *d* or direction agreement) are not validated for prediction-accuracy data. Spearman correlations were kept separate from Pearson *r*. |
+| 3. Synthesis method | Narrative synthesis structured by the groups in item 1: within each metric group, effects are tabulated (Table 1, Table 2, Figure 2), ranges and patterns described, and direction/magnitude agreement with the human benchmark summarised qualitatively. No vote counting based solely on statistical significance was used; direction-of-effect summaries are accompanied by magnitude information where reported. |
+| 4. Criteria for prioritising results | Headline effects were prioritised prespecified: Fisher-z-ready correlations first, then large-scale replication programmes, then both-arm effect-size comparisons. Best-model/best-prompt/best-cell results reported by primary studies were flagged as selective-reporting signals rather than prioritised. Health-communication studies were prioritised for the prespecified subgroup regardless of metric type. |
+| 5. Investigation of heterogeneity | Heterogeneity was investigated narratively across simulation type, domain, outcome type, modality (e.g. text-only vs text-plus-image), model family/generation and persona richness/calibration seeding. No subgroup difference or moderator test is reported, because each Fisher-z-ready stratum contains a single study; heterogeneity findings are therefore descriptive (e.g. main-effect replication 0-76%, interaction replication 27-46%). |
+| 6. Certainty of evidence | No formal certainty rating is assigned in formal-v1 (see \u00a72.8). Any applied claim would be very low certainty owing to machine screening/extraction pending human verification, 16 unretrieved reports, incomplete searching, deferred registration, sparse health evidence (3/33 studies) and absence of a pooled estimate. A formal adapted GRADE-like assessment per SWiM item 6 is required before submission. |
+| 7. Data presentation methods | PRISMA 2020 flow diagram (Figure 1), study characteristics table (Table 1), effect-metric summary table (Table 2) and replication-rate figure (Figure 2). Individual Fisher-z-ready effects are tabulated with paired-unit denominators (\u00a73.4); no forest plot is presented because no pooling was performed. |
+| 8. Reporting results | Results are reported by synthesis group with effect ranges, direction and magnitude patterns, and explicit statement that no pooled correlation, subgroup test or moderator test is reported (\u00a73.5). Dependent effects within studies are identified and not treated as independent. |
+| 9. Limitations of the synthesis | Narrative synthesis cannot estimate average accuracy or test subgroup differences; metric heterogeneity, selective reporting of correlations (2/33 studies), dependent effects and sparse health evidence limit comparability. These limitations are stated in \u00a74.4 and preclude quantitative claims beyond triage-level interpretation. |
+
 
 ### 2.8 Certainty of evidence
 
@@ -736,7 +756,7 @@ models including vaccine/food-label datasets (record SUPP0025). Excluded
 reports cited for transparency: VirTLab chapter, *Adaptive Instructional
 Systems* proceedings, DOI 10.1007/978-3-031-92970-0_20; Cognitive Biases and
 Artificial Intelligence, *NEJM AI*, DOI 10.1056/AIcs2400639 (abstract only).
-Methods: Page et al. PRISMA 2020 statement, *BMJ* 2021;372:n71.
+Methods: Page et al. PRISMA 2020 statement, *BMJ* 2021;372:n71. Campbell M et al. Synthesis without meta-analysis (SWiM) in systematic reviews: reporting guideline. *BMJ* 2020;368:l6890.
 Full bibliographic details for all 33 included studies are in the extraction
 file and must be verified against full texts before a final reference list is
 asserted; no reference details beyond project records are claimed here.
