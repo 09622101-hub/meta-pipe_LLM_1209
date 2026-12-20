@@ -1,28 +1,31 @@
 # Accuracy of large language model persona simulation in predicting human responses to persuasive messages and experimental effects: a cross-domain meta-analysis
 
-## PILOT DRAFT — NOT FOR SUBMISSION OR CITATION
+## FORMAL-V1 DRAFT — MACHINE-SCREENED, PROVISIONAL, NOT FOR SUBMISSION OR CITATION
 
-> **Pilot status (read first).** This manuscript pilots the full review
-> pipeline (protocol → search → screening → extraction → risk of bias →
-> meta-analysis → reporting) on an incomplete evidence base. The formal
-> search is **incomplete**: Scopus, Embase, PsycINFO, Web of Science and ACM
-> Digital Library manual exports are missing, the preprint search was
-> targeted rather than exhaustive, and backward citation searching is
-> pending. Screening, extraction and risk-of-bias assessment were performed
-> as a **single-agent dual-role simulation** (one AI agent role-playing two
-> reviewers/extractors), **not** independent human dual screening/extraction.
-> No full texts were retrieved; extraction is from abstracts/source-checked
-> summaries. **Registration is deferred** (OSF recommended; no registration
-> has been submitted). All counts, pooled estimates and conclusions below
-> are pilot values that will change — potentially substantially — after the
-> formal search and human verification. Structure follows PRISMA 2020;
-> AI use is disclosed under RAISE principles (see "AI use disclosure").
+> **Status (read first).** This draft updates the earlier pilot with the
+> formal-v1 full-text segment (20 December 2026): 89 reports sought for
+> retrieval, 16 not retrieved, 73 assessed, 40 excluded and **33 studies
+> included**. It is **not** a final systematic-review report. Full-text
+> screening was a **single AI (machine) pass in 8 parallel batches — not
+> independent dual human screening and not person+machine dual screening**;
+> extraction was likewise a single machine pass with locators, not dual
+> extraction, and numeric values still require human verification. The
+> review lead's calibration check (50 title/abstract excludes plus
+> include/maybe verification) is outstanding. PRISMA totals are provisional:
+> ACM Digital Library was not searched, the OpenAlex/DBLP supplementary
+> rerun is pending, 16 reports were not retrieved, and **registration is
+> deferred** (OSF recommended; none submitted). **No pooled correlation is
+> reported**: only 5 Fisher-z-ready effects from 2 studies were available.
+> Earlier pilot counts (30 screened, 17 included) and pilot pooled
+> estimates are superseded and must not be cited. Structure follows
+> PRISMA 2020; AI use is disclosed under RAISE principles.
 
-**Date of pilot draft:** 20 December 2026
-**Protocol files:** `01_protocol/` (PICO, eligibility, outcomes, search plan,
-registration recommendation) · **Analysis plan:** `06_analysis/analysis-plan.md`
-(v0.1) · **Analysis code and outputs:** `06_analysis/analysis.py`,
-`forest_data.csv`, `pooled_summary.csv`, `results.md`
+**Date of formal-v1 draft:** 20 December 2026
+**Protocol files:** `01_protocol/` · **Screening:**
+`03_screening/formal-v1/ft-screening/ft-screening-report.md` ·
+**Extraction:** `05_extraction/formal-v1/extraction.csv` (99 effect rows,
+33 studies) · **Analysis:** `06_analysis/formal-v1/results.md`,
+`fisher-z-ready-effects.csv`
 
 ---
 
@@ -43,46 +46,58 @@ human-observed responses to the same persuasive messages or experimental
 manipulations, and to test simulation type (persona simulation vs calibrated
 prediction) as a prespecified moderator.
 
-**Methods (pilot).** Empirical validation studies comparing LLM persona
-simulation, silicon sampling, synthetic respondents, LLM agents or calibrated
-LLM prediction against human responses to the same messages/manipulations,
-reporting extractable accuracy, in English or Chinese with no date limit,
-were eligible. The pilot searched PubMed (API) and targeted web/preprint
-sources; five further databases await manual export. A pilot set of 30
-records (20 web/preprint candidates, 10 PubMed top candidates) was screened
-in a single-agent dual-role simulation. Pearson-type correlations were
-Fisher-z transformed (variance 1/(*n*−3), *n* = paired units) and pooled with
-random-effects models (REML primary, DerSimonian–Laird check), Hartung–Knapp
-confidence intervals and prediction intervals, with prespecified sensitivities
-(one effect per study; exclude calibrated prediction; health subgroup
-descriptive if k < 3 studies).
+**Methods (formal-v1, provisional).** Empirical validation studies comparing
+LLM persona simulation, silicon sampling, synthetic respondents, LLM agents
+or calibrated LLM prediction against human responses to the same
+messages/manipulations, reporting extractable accuracy, in English or Chinese
+with no date limit, were eligible; calibrated prediction was coded separately
+from persona simulation throughout. The formal-v1 full-text segment comprised
+61 reports from the formal database search and 28 from supplementary
+searching. Full-text screening and extraction were single-pass machine (AI)
+procedures with source locators, pending human calibration and verification.
+Pearson correlations with an identifiable paired-unit denominator were
+designated Fisher-z-ready; pooling was prespecified only with at least three
+independent studies.
 
-**Results (pilot).** Of 30 pilot records, 11 were excluded at
-title/abstract, 2 await full text and 17 were included at abstract/title
-level (5 health/mixed-health). Thirteen effect rows were extracted from 7
-studies; only **5 effects from 3 studies** were Fisher-z-ready. Pooling all
-five (Sheeran et al. 2024 health perceived-message-effectiveness, calibrated,
-*r* = 0.84/0.53/0.83; Dillion et al. 2023 moral scenarios, calibrated,
-*r* = 0.95; Ashokkumar/Hewitt working paper experimental effects, persona,
-*r* = 0.85) gave pooled *r* = 0.84 (REML Hartung–Knapp 95% CI 0.58–0.94;
-95% prediction interval −0.31 to 0.99; I² = 98.3%), with Sheeran dependency
-unmodelled. One effect per study gave *r* = 0.90 (HK 95% CI 0.52–0.98;
-prediction interval essentially −1 to 1; I² = 97.5%). Excluding calibrated
-prediction left a single persona effect (*r* = 0.85, 95% CI 0.82–0.87;
-k = 1, no pooling). The health subgroup comprised one study and is reported
-descriptively (*r* = 0.53–0.84 by modality). Non-poolable extracted effects
-included substantially lower accuracy signals (e.g. average *r* = 0.197
-across 164 outcomes in Peng et al.; subgroup *r* down to 0.02), indicating
-upward selection into the poolable set.
+**Results (formal-v1, provisional).** Of 89 reports sought for retrieval, 16
+were not retrieved (4 awaiting an institutional-access decision and 12
+preprint-only reports without a legal open-access copy found), 73 were
+assessed for eligibility, 40 were excluded and **33 studies were included**.
+The commonest exclusion reason was no persuasion or experimental-effect
+outcome (n=24), followed by not an empirical primary study (n=7), no human
+comparator (n=5), different stimuli (n=2) and LLM-as-persuader (n=2).
+Included studies used agent simulation (n=14), persona simulation (n=11),
+calibrated prediction (n=5), silicon sampling (n=2) or an unclear/direct
+prediction design (n=1); only **3 addressed health communication**.
+Extraction yielded 99 effect rows. Only **5 effects from 2 studies** were
+Fisher-z-ready: Sheeran et al. 2024 (calibrated, health; *r*=0.84 across 38
+text messages and *r*=0.53 text-only / 0.83 text-plus-image across 202
+advertisements, the latter pair dependent) and Wang & Zhu (persona,
+non-health; *r*=0.803 and 0.875 across 9 scenario cells each, dependent, with
+alignment partly built in by directional calibration rules). Because one
+effect per study leaves k=2 — one calibrated/health and one persona/
+non-health — **no pooled correlation, subgroup test or moderator test is
+reported**. Accuracy in the 33 studies was predominantly reported as
+replication/direction rates and both-arm effect sizes rather than
+correlations: main-effect replication ranged from 0% under a standard
+silicon-sampling prompt in consumer research to approximately 73–76% in
+large-scale experimental replications, whereas interaction effects replicated
+far less often (27–46%). Where both-arm effects were reported, simulated
+effects typically matched human effects in direction but exaggerated their
+magnitude (in one polarized-discourse study, *d*=6.34 simulated vs 1.27
+human, approximately fivefold), with outright direction reversals in a
+minority of studies.
 
-**Conclusions (pilot).** In this incomplete pilot, high headline correlations
-coexist with extreme heterogeneity, uninformative prediction intervals, and
-an evidence base in which calibrated prediction — not persona simulation —
-supplies almost all poolable health-relevant data. No defensible pooled
-estimate of persona-simulation accuracy, or of health-communication accuracy,
-can yet be reported. Completing the formal search, human dual
-screening/extraction with full texts, and per-outcome/subgroup data
-retrieval are prerequisites for the formal review. Registration is deferred.
+**Conclusions (formal-v1, provisional).** The formal-v1 evidence does not
+support a pooled estimate of LLM persona-simulation accuracy, calibrated-
+prediction accuracy or health-communication accuracy: each contrast rests on
+a single Fisher-z-ready study, and health evidence comprises only three
+included studies. The defensible headline is qualitative — direction is
+often replicated, magnitude is often exaggerated, and interaction effects
+replicate poorly. Retrieval of the 16 missing reports, human calibration and
+verification, completion of the remaining searches, registration, and a
+prespecified synthesis for non-correlation accuracy metrics are prerequisites
+for any quantitative claim.
 
 **Keywords:** large language model; persona simulation; silicon sampling;
 synthetic respondents; calibrated prediction; perceived message effectiveness;
@@ -147,14 +162,16 @@ determine whether simulated rankings can be trusted for decisions.
    calibration seeding, model family/generation, outcome type, human sample)
    to inform validation design for applied message pretesting.
 
-This pilot draft addresses objectives 1–2 only to the extent the incomplete
-pilot data allow, and reports objectives 3–4 narratively where extracted.
+This formal-v1 draft cannot yet address objectives 1–2 quantitatively (see
+§3.5: no pooling) and reports objectives 3–4 narratively from the 99
+extracted effect rows.
 
 ## 2. Methods
 
 Methods below describe the planned formal review (protocol and analysis plan
 v0.1, 20 December 2026) and, in each subsection, what was actually done in
-this pilot. Deviations forced by pilot scale are stated explicitly.
+formal-v1. Deviations from the planned human dual procedures are stated
+explicitly and are not relabelled as equivalent.
 
 ### 2.1 Eligibility criteria
 
@@ -175,8 +192,8 @@ comparator; reviews (reference lists checked); benchmarks without a
 persuasion or experimental-effect outcome. The borderline category —
 survey choice/intention/distribution mimicry without a message or
 experimental manipulation (exclusion code E4) — was the main calibration
-issue in pilot screening (see §3.1) and must be resolved by human screeners
-before formal screening.
+issue in screening (E4 was the commonest full-text exclusion, n=24; see
+§3.1) and remains subject to the outstanding human calibration check.
 
 ### 2.2 Information sources and search strategy
 
@@ -189,32 +206,33 @@ searching of silicon-sampling systematic reviews. Core concept structure:
 experiment* OR "health communication"). No randomised-trial filter
 (validation-study designs).
 
-**Pilot execution (20 December 2026).** PubMed was searched via API
-(seven queries; hit counts 1–414 per query; 629 unique PMIDs across queries
-in `02_search/round-01/pubmed-results.md`), and targeted web/preprint
-searching retained 20 candidate records with source-checked
-abstract-level information (`web-candidates.md`). Scopus API access returned
-403 (entitlement insufficient); Embase, PsycINFO, Web of Science and ACM
-have no available connector and require manual institutional export.
-Preprint searching was targeted, not exhaustive; backward citation searching
-is pending. A count inconsistency between search files (152 retrieved / 151
-deduplicated in the round-01 log vs 629 unique PMIDs across PubMed queries)
-must be reconciled before PRISMA counts are reported as final. **The pilot
-screening set (30 records) is therefore a convenience pilot set, not the
-formal search yield.**
+**Formal-v1 execution (20 December 2026).** The full-text segment combined
+61 reports from the formal database search (manual institutional exports
+merged with API-accessible sources) and 28 additional reports from
+supplementary searching, with no DOI/title overlap between the two sets
+(89 sought in total). Scopus API access from the assistant environment
+returned 403 (entitlement insufficient); this did not preclude institutional
+web searching/export by the review lead. ACM Digital Library was not
+searched (no authorisation), and an OpenAlex/DBLP supplementary rerun is
+still pending after quota/bot-check failures; backward-citation and
+supplementary searching therefore remain incomplete. Search counts and the
+full PRISMA flow upstream of the full-text segment must be reconciled and
+human-checked before any total is reported as final.
 
 ### 2.3 Selection process
 
 Planned: independent dual human title/abstract and full-text screening with
 adjudication, after calibration on the E4 borderline.
 
-**Pilot execution:** single-agent dual-role simulation — one AI agent
-role-playing a strict reviewer (A) and a lenient reviewer (B) over the 20 web
-candidates (title/abstract level) and 10 PubMed top candidates (title only,
-no abstracts in pilot files), with simulated adjudication. This pilots the
-forms and surfaces disagreement points; it is **not** independent dual
-screening and no reliability claim is made from it. No full texts were
-retrieved in the pilot.
+**Formal-v1 execution:** full-text screening was a **single machine (AI)
+pass in 8 parallel batches**, covering 63 local-PDF full texts (including 10
+institutionally supplied PDFs verified by first-page title), 5 open-access
+HTML full texts and 5 record-type/abstract judgements; 16 reports were not
+retrieved. All 89 record IDs were accounted for exactly once. This is **not**
+independent dual human screening and not person+machine dual screening, and
+no inter-rater reliability statistic is claimed for it. The review lead's
+calibration check (50 title/abstract excludes plus include/maybe
+verification) is outstanding and may change counts.
 
 ### 2.4 Data collection process and data items
 
@@ -229,13 +247,15 @@ type and source (reported/derived/digitised); calibration slope/intercept,
 mean bias, direction agreement, effect-size ratio; subgroup effects;
 selective-reporting signals; funding/conflicts as reported.
 
-**Pilot execution:** dual extraction simulation (Extractor 1/2) for the 7
-included studies with extractable *r* in the source checked, adjudicated into
-`05_extraction/effects.csv` (13 effect rows) with a discrepancy log. Ten
-included studies without extractable *r* in the source checked await
-full-text extraction or author contact. Version control was applied where
-sources conflicted (e.g. Ashokkumar/Hewitt working paper vs Nature version;
-see Table 1 notes).
+**Formal-v1 execution:** single-pass machine extraction with mandatory
+locators (PDF page/table/figure or HTML section) into
+`05_extraction/formal-v1/extraction.csv`: **99 effect rows from the 33
+included studies** (headline plus distinct secondary effects; not every model
+variant). Not-reported values were coded NR and no paired-unit *n* was
+inferred. This is **not dual extraction**; human verification of numeric
+values is still required. Dependency flags were recorded (e.g. a preprint and
+its likely published version counted once; studies sharing one human
+benchmark; dependent effect pairs within Sheeran and within Wang & Zhu).
 
 ### 2.5 Risk-of-bias assessment
 
@@ -246,10 +266,10 @@ D4 sampling/runs, D5 outcome/analysis (including selective/maximum reporting),
 D6 flow/timing — as Low / Some concerns / High, with a separate applicability
 judgement for the health-communication question. No summary score is computed.
 Planned formal assessment is independent dual human assessment with support
-quotes from full text. **Pilot execution:** single-agent assessment from
-source-checked summaries only; most signalling items are Unclear without full
-text, so pilot judgements are predominantly "Some concerns" and are reported
-for pipeline purposes only.
+quotes from full text. **Formal-v1 execution:** risk of bias has **not yet
+been assessed for the 33 included studies**; the earlier pilot judgements
+(single-agent, abstract-level, 7 studies) are superseded and are not carried
+forward as formal-v1 results.
 
 ### 2.6 Effect measures
 
@@ -290,19 +310,21 @@ leave-one-study-out; exclude derived/digitised *r* and *n* < 10; alternative
 τ² estimator and interval method. Funnel-plot/small-study-effect assessment
 only if k ≥ 10.
 
-**Pilot execution and deviation.** With 5 Fisher-z-ready effects from 3
-studies, the three-level/cluster-robust model is not informatively estimable.
-The pilot therefore fits two-level random-effects models in Python
-(`06_analysis/analysis.py`; REML by restricted-likelihood maximisation, DL,
-modified Hartung–Knapp, prediction intervals as above) to (a) all five
-effects — explicitly violating independence because Sheeran contributes three
-effects, two sharing one benchmark — and (b) prespecified sensitivities:
-one effect per study (Sheeran headline effect; alternative Sheeran selections
-shown), exclude calibrated prediction, health subgroup descriptive only
-(k = 1 study), and leave-one-study-out influence diagnostics. No moderator,
-meta-regression or reporting-bias analysis was attempted. This deviation is
-logged here and in `06_analysis/results.md`; the formal analysis must use the
-planned model (or a one-effect-per-study primary) on the completed dataset.
+**Formal-v1 execution and deviation.** Only 5 effects from 2 studies met the
+Fisher-z-ready definition (Pearson *r* plus paired-unit *n*). This is below
+the prespecified threshold of three independent studies, and one effect per
+study would leave one calibrated/health study and one persona/non-health
+study, so **no random-effects model was fitted and no pooled *r*, subgroup
+difference or moderator effect is reported** (`06_analysis/formal-v1/
+results.md`). The remaining 94 extracted rows report accuracy as
+replication/direction rates, both-arm effect sizes, error/distributional
+metrics, chance-corrected agreement, Spearman correlations without a numeric
+value, Pearson *r* without paired-unit *n*, or psychometric reliability
+correlations that must not be pooled with experimental-effect accuracy;
+these are synthesised narratively. Pilot pooled estimates were not mixed
+into formal-v1. Any future pooling requires retrieval of the 16 missing
+reports, author clarification of paired-unit denominators, and a prespecified
+approach for non-correlation accuracy metrics.
 
 ### 2.8 Certainty of evidence
 
@@ -310,8 +332,10 @@ GRADE is not directly validated for prediction-accuracy meta-analysis. If a
 certainty summary is presented in the formal review it will be labelled an
 adapted GRADE-like judgement (risk of bias, inconsistency via prediction
 interval width, indirectness/applicability, imprecision, reporting bias) with
-rationale per domain. No certainty rating is assigned in this pilot; the
-pilot evidence would plainly be of very low certainty for any applied claim.
+rationale per domain. No certainty rating is assigned in formal-v1; machine
+screening/extraction without human verification, 16 unretrieved reports,
+incomplete searching, deferred registration and the absence of any pooled
+estimate would plainly place any applied claim at very low certainty.
 
 ### 2.9 Registration and protocol
 
@@ -319,202 +343,181 @@ Registration is **deferred** by decision of the review lead
 (20 December 2026). OSF Registries is the recommended registry for this
 cross-domain methods question; PROSPERO would be appropriate only if scope
 were narrowed to health outcomes. The protocol/analysis plan (v0.1) should be
-locked and registered before formal screening, with a competitor scan re-run
+locked and registered before the review is treated as final, with a
+competitor scan re-run
 immediately beforehand given the speed of the field. Any post-registration
 change will be a dated deviation, not a silent edit.
 
-## 3. Results (pilot)
+## 3. Results (formal-v1, provisional)
 
 ### 3.1 Study selection
 
-Pilot PRISMA counts (convenience pilot set; **not** formal search yield):
+PRISMA full-text segment (machine-screened; **provisional, not final**):
 
 | Stage | n |
 |---|---:|
-| Pilot records screened (20 web/preprint + 10 PubMed top candidates) | 30 |
-| Duplicates within pilot set | 0 |
-| Excluded at title/abstract (adjudicated simulation) | 11 (E1 wrong direction = 5, E4 no eligible outcome = 5, E5 review = 1) |
-| Awaiting full text | 2 |
-| Included at abstract/title level | 17 |
-| Included with extractable *r* in source checked | 7 studies (13 effect rows) |
-| Included without extractable *r* (full text/author contact needed) | 10 studies |
-| Fisher-z-ready effects (Pearson-type *r* + paired-unit *n*) | 5 effects, 3 studies |
+| Reports sought for retrieval | 89 (61 formal-v1 + 28 supplementary) |
+| Reports not retrieved | 16 (4 pending institutional-access decision + 12 no legal open-access copy found) |
+| Reports assessed for eligibility | 73 (68 full text + 5 record-type/abstract) |
+| Reports excluded | 40 |
+| **Studies included** | **33** (24 formal-v1 + 9 supplementary) |
 
-Simulated reviewer agreement was 76.7% (κ = 0.60) for three-category
-decisions and 80.0% (κ = 0.55) for binary retrieve-vs-exclude; disagreements
-(7/30) concentrated on the E4 survey-mimicry borderline (e.g. Argyle et al.
-adjudicated include under a "choice" criterion; Bisbee, Santurkar and
-Marciaga et al. adjudicated exclude) and on title-only PubMed records. These
-figures describe the simulation, not human inter-rater reliability, but they
-identify E4 calibration as the key decision for human screeners. No PubMed
-top candidate was included at title level; two await full text
-(personality-tailored persuasion, PMID 41696465; AI agents sensitive to
-nudges, PMID 42296359). A formal PRISMA flow diagram will replace this table
-after the completed search; pilot counts must not be reported as final.
+Exclusions by code: E4 no persuasion/experimental-effect outcome 24; E5 not
+an empirical primary study 7 (including the *Adaptive Instructional Systems*
+proceedings chapter, VirTLab, DOI 10.1007/978-3-031-92970-0_20, excluded as a
+conference-proceedings/handbook item per the review lead's direction); E2 no
+human comparator 5; E3 different stimuli 2; E1 LLM-as-persuader 2; E8
+language 0. The NEJM AI report on cognitive biases in synthetic clinician
+respondents (DOI 10.1056/AIcs2400639), available only as an abstract, was
+excluded under E4: cognitive-bias differences are not message-persuasion or
+experimental-effect prediction accuracy. The 16 unretrieved reports include
+4 awaiting an institutional-access decision that are potentially pivotal for
+pooling (including the published versions corresponding to included
+preprints) and 12 mostly preprint-only reports; several look potentially
+eligible from their abstracts. No paywall bypass was attempted. Upstream
+PRISMA counts (records identified/screened at title/abstract) remain subject
+to reconciliation, the outstanding human calibration check, the pending
+OpenAlex/DBLP rerun and the unsearched ACM Digital Library, and are therefore
+not finalised here.
 
 ### 3.2 Study characteristics
 
-Seventeen studies were included at abstract/title level: 5 health/mixed-health
-(Sheeran 2024, calibrated; Han 2026, Xu 2026, Khaokaew 2025, persona;
-Wang 2026, mixed-domain direct rating) and 12 other-domain (persona,
-calibrated/fine-tuned, and elicitation variants across politics, marketing/
-consumer, psychology/social and experimental-effect replication). Table 1
-summarises the 7 studies with extracted effects; the remaining 10 included
-studies (Han, Xu, Khaokaew, Wang, Aher, Cui, Park, Toubia, Maier, Brand)
-reported no extractable correlation in the source checked and are not
-characterised further here to avoid fabrication from titles/abstracts alone.
-Full characteristics (model/version, persona richness, prompts, human samples)
-require full-text extraction.
+The 33 included studies comprised agent simulation (n=14), persona simulation
+(n=11), calibrated prediction seeded with human ratings (n=5), silicon
+sampling (n=2) and one unclear/direct outcome-prediction design. Only three
+addressed health communication: Sheeran et al. 2024 (vaping-prevention
+messages, calibrated), Das et al. (COVID-19 public-messaging conjoint,
+persona) and Wadi & Ma (choice-trained models including vaccine/food-label
+datasets, calibrated). Extraction produced 99 effect rows with locators;
+every included study contributed at least one row. Full characteristics
+(model/version, persona richness, prompts, human samples) are in
+`05_extraction/formal-v1/extraction.csv` and require human verification
+before tabulation in a final report.
 
-**Table 1. Extracted effects (adjudicated pilot extraction; source-checked
-summaries, no full texts retrieved).**
+### 3.3 Risk of bias
 
-| Study (identifier as recorded) | Domain / method | Effect(s) extracted | In Fisher-z pool? |
-|---|---|---|---|
-| Sheeran et al. 2024 (DOI 10.1001/jamapediatrics.2024.0274) | Health / calibrated | Text messages *r* = 0.84, *n* = 38; ads text-only *r* = 0.53, *n* = 202; ads text+image *r* = 0.83, *n* = 202 (same benchmark as text-only) | Yes (3 effects, dependent) |
-| Dillion et al. 2023 (*Trends in Cognitive Sciences* 27(7)) | Other / calibrated | Moral scenarios *r* = 0.95, *n* = 464 evaluated (16 conditioning scenarios excluded); *r* type to verify | Yes |
-| Ashokkumar et al. 2026 / Hewitt et al. working paper (DOI 10.1038/s41586-026-10742-x) | Other / persona | Experimental effects overall *r* = 0.85, *n* = 476 (working-paper version; Nature version 469 effects, *r* not in abstract); unpublished subset *r* = 0.90, *n* not reported | Yes (overall only) |
-| Bhattacharyya et al. 2026 (ICLR 2026 proceedings) | Other / persona | Webpage likability age 18–24: males *r* = 0.71, females *r* = 0.69, paired-unit *n* not reported; age 55+ *r* = 0.22–0.25 (range) | No (*n* missing; subgroup) |
-| Argyle et al. 2023 (DOI 10.1017/pan.2023.2) | Other / persona | Vote-choice tetrachoric *r* = 0.90 (2012), 0.92 (2016), 0.94 (2020); pure-independent subgroups 0.31, 0.41, 0.02; *n* not reported | No (tetrachoric; *n* missing) |
-| Peng et al. 2025 (arXiv:2509.19088) | Other / persona | Average *r* = 0.197 across 164 outcomes / 19 studies | No (average correlation; needs per-outcome data) |
-| Cho & Lee 2026 (SSRN abstract 7212319) | Other / persona | Best part-worth *r* = 0.72 (best of 21 cells; below 0.80 threshold), paired-unit *n* not reported | No (*n* missing; best-cell) |
+Not yet assessed for the 33 formal-v1 included studies (see §2.5). No
+risk-of-bias sensitivity analysis is therefore reported. Recurring
+selective-reporting signals noted during extraction (best model/prompt/cell
+headlines, alignment partly built in by calibration rules) must be captured
+by the planned dual human assessment rather than treated as judgements here.
 
-### 3.3 Risk of bias (pilot)
+### 3.4 Individual study results (Fisher-z-ready effects)
 
-Pilot overall judgements (source-checked information only; mostly
-Unclear-driven): Sheeran, Dillion, Ashokkumar/Hewitt and Peng — Some concerns;
-Bhattacharyya, Argyle and Cho & Lee — High, in each case driven by Domain 5
-(selective/maximum reporting: headline subgroup *r* masking older-age
-*r* = 0.22–0.25; whole-sample tetrachoric *r* masking pure-independent
-*r* down to 0.02; best-of-21-cells *r* below the prespecified threshold).
-Applicability concern was rated high for non-health studies with respect to
-the health subgroup question only. Notably, all three High-risk studies
-contributed **no** pooled effects, so the pilot pool is cleaner than the
-underlying extracted evidence. Formal judgements require full texts and
-dual human assessment; no risk-of-bias sensitivity analysis is meaningful at
-pilot scale beyond this observation.
+| Study | Domain / method | Effect | *r* | Paired units (*n*) |
+|---|---|---|---:|---:|
+| Sheeran et al. 2024 | Health / calibrated | Text messages | 0.84 | 38 messages |
+| Sheeran et al. 2024 | Health / calibrated | Advertisements, text-only input | 0.53 | 202 ads |
+| Sheeran et al. 2024 | Health / calibrated | Advertisements, text-plus-image input | 0.83 | 202 ads (dependent with text-only) |
+| Wang & Zhu | Non-health (public service) / persona | Scenario-mean alignment, trust | 0.803 | 9 scenario cells |
+| Wang & Zhu | Non-health (public service) / persona | Scenario-mean alignment, intention | 0.875 | 9 scenario cells (dependent) |
 
-### 3.4 Individual study results (poolable effects)
+Where Pearson *r* with paired-unit *n* is reported at all (2/33 studies), it
+is high but imprecise and design-dependent: Sheeran's accuracy depended on
+calibration seeding and on image input (*r*=0.53 vs 0.83 for the same
+advertisements), and Wang & Zhu's alignment was partly built in by
+directional calibration rules over only nine cells. Other extracted
+correlations were not Fisher-z-ready because paired-unit *n* was not reported
+or the correlation indexed psychometric reliability rather than
+experimental-effect accuracy.
 
-| ID | Effect | *r* | *n* | Fisher *z* (SE) | 95% CI for *r* | Weight, primary REML |
-|---|---|---:|---:|---|---|---:|
-| E01 | Sheeran text messages (health, calibrated) | 0.84 | 38 | 1.221 (0.169) | 0.71–0.91 | 18.2% |
-| E02 | Sheeran ads text-only (health, calibrated) | 0.53 | 202 | 0.590 (0.071) | 0.42–0.62 | 20.3% |
-| E03 | Sheeran ads text+image (health, calibrated) | 0.83 | 202 | 1.188 (0.071) | 0.78–0.87 | 20.3% |
-| E09 | Dillion moral scenarios (other, calibrated) | 0.95 | 464 | 1.832 (0.047) | 0.94–0.96 | 20.6% |
-| E10 | Ashokkumar/Hewitt experimental effects (other, persona) | 0.85 | 476 | 1.256 (0.046) | 0.82–0.87 | 20.6% |
+### 3.5 Synthesis results — no pooled estimate
 
-Forest-plot data are provided in `06_analysis/forest_data.csv`; a forest plot
-figure will be generated for the formal review (a pilot figure would invite
-over-interpretation of five dependent effects).
+**No pooled correlation is reported.** Five Fisher-z-ready effects from two
+studies, with dependent pairs in both, cannot support a random-effects pool:
+one effect per study leaves k=2, τ² and Hartung–Knapp intervals would be
+unidentifiable in any informative sense, and the prespecified
+persona-vs-calibrated and health-vs-other contrasts would each rest on a
+single study. Reporting a pooled *r* under these conditions would be false
+precision; the earlier pilot pool is superseded and must not be cited.
 
-### 3.5 Synthesis results
-
-**Table 2. Pilot pooled estimates (Fisher-z random effects; Hartung–Knapp CIs).**
-
-| Analysis | Effects / studies | Pooled *r* (REML) | HK 95% CI | 95% prediction interval | τ² | I² |
-|---|---|---:|---|---|---:|---:|
-| Primary pilot: all Fisher-z-ready effects (dependency unmodelled) | 5 / 3 | 0.84 | 0.58–0.94 | −0.31 to 0.99 | 0.194 | 98.3% |
-| Sensitivity: one effect per study (Sheeran headline E01) | 3 / 3 | 0.90 | 0.52–0.98 | −1.00 to 1.00 | 0.115 | 97.5% |
-| Sensitivity: one per study, Sheeran = E03 (text+image) | 3 / 3 | 0.89 | 0.50–0.98 | −1.00 to 1.00 | 0.123 | 98.0% |
-| Sensitivity: one per study, Sheeran = E02 (text-only) | 3 / 3 | 0.84 | −0.30 to 0.99 | −1.00 to 1.00 | 0.382 | 99.1% |
-| Exclude calibrated (persona-only) | 1 / 1 | — (single effect *r* = 0.85, 95% CI 0.82–0.87) | — | — | — | — |
-| Health subgroup | 3 / 1 | — descriptive only: *r* = 0.53–0.84 by modality (Sheeran) | — | — | — | — |
-| Calibrated stratum | 4 / 2 | — descriptive only: *r* = 0.53–0.95 | — | — | — | — |
-
-DerSimonian–Laird point estimates were virtually identical (primary
-*r* = 0.84, HK 95% CI 0.55–0.95, τ² = 0.230; one-per-study *r* = 0.90,
-HK 95% CI 0.42–0.99, τ² = 0.152). Heterogeneity was extreme in every pool
-(Q = 231.79, df = 4 for the primary pool; Q = 80.79, df = 2 for
-one-per-study; both p < 10⁻¹⁷; I² ≥ 97.5%). Near-equal REML weights
-(18–21%) confirm that τ² dominates within-effect variance: the pooled value
-approximates a simple average of five disparate effects. Prediction
-intervals — the relevant interval for "how well would this work in my
-setting?" — span from negative to near-perfect correlation even before
-correcting for dependency, and are essentially the full [−1, 1] range at
-k = 3 studies. **No subgroup-difference or moderator test was performed**
-(k below prespecified thresholds in every stratum).
+The modal accuracy evidence across the 33 studies is instead
+replication/direction rates and both-arm effect sizes, and it is consistent:
+**direction is often replicated, magnitude is often exaggerated, and
+interaction effects replicate poorly.** Main-effect replication ranged from
+0% under a standard silicon-sampling prompt in consumer research to 72.7%
+(156 experiments, GPT-4) and 76% (84/111) in large-scale experimental
+replications; interaction-effect replication was 45.7% and 27% in those same
+programmes. Both-arm comparisons repeatedly showed simulated effects larger
+than human effects (e.g. uncertainty *d*=6.34 simulated vs 1.27 human;
+intention differences of 0.11–0.19 simulated vs ≈0.007 human; mean Fisher
+*z* 0.515 simulated vs 0.266 human), with outright direction reversals in a
+minority of studies. Health evidence beyond Sheeran was non-correlational:
+a COVID-19 messaging conjoint reported a qualitatively very strong Spearman
+association without a numeric coefficient, and choice-trained models reduced
+part-worth error by 12–99% across datasets without reporting *r*.
 
 ### 3.6 Sensitivity and influence analyses
 
-Leave-one-study-out diagnostics (from the all-effects set; each omission
-leaves two studies, so these are diagnostics, not estimates): omitting
-Sheeran, *r* = 0.91 (HK 95% CI −0.97 to 1.00); omitting Dillion, *r* = 0.78
-(0.49–0.92); omitting Ashokkumar/Hewitt, *r* = 0.84 (0.37–0.97). Dillion's
-*r* = 0.95 is the most influential single effect. Heterogeneity remained
-I² ≥ 95% under every omission and every Sheeran selection. The decisive
-sensitivity is conceptual rather than statistical: excluding calibrated
-prediction — the persona-only estimand that motivates most applied use —
-leaves a single non-health effect and no pool at all.
+Not applicable: with no pooled estimate, leave-one-out, subgroup and
+moderator analyses would be uninterpretable. The decisive sensitivity is
+structural — excluding calibrated prediction leaves one persona study
+(Wang & Zhu, non-health, nine cells); restricting to health leaves one
+calibrated study (Sheeran). Neither stratum can be pooled.
 
 ### 3.7 Reporting biases
 
-Not assessable in the pilot (k < 10; no funnel plot or small-study-effect
-test, per plan). The larger suspected bias is within-study selective
-reporting (best prompt/model/subgroup/cell), for which the pilot extraction
-already contains three Domain-5 High-risk examples (Table 1) and a
-selection-into-poolability gradient: every non-poolable extracted signal
-(Peng average *r* = 0.197; Argyle pure-independent *r* down to 0.02;
-Bhattacharyya older-age *r* = 0.22–0.25; Cho & Lee best cell *r* = 0.72
-below threshold) lies below every pooled effect except Sheeran text-only
-ads. A formal analysis pooling only conveniently reported Pearson *r* with
-paired-unit *n* would therefore overstate accuracy.
+Not assessable quantitatively (no pool; k<10 Fisher-z-ready studies). The
+larger suspected bias is within-study selective reporting and
+selection-into-poolability: only 2 of 33 studies report Pearson *r* with a
+paired-unit denominator, and those correlations are high, whereas the wider
+extracted evidence (replication rates, both-arm magnitudes, reversals) is
+substantially less favourable. A synthesis pooling only conveniently
+reported correlations would overstate accuracy.
 
 ### 3.8 Certainty of evidence
 
-Not rated in the pilot (see §2.8). For the avoidance of doubt: incomplete
-search, simulated screening/extraction, no full texts, three pooled studies,
-extreme inconsistency and indirectness for health/persona questions would
-place any pilot claim at very low certainty.
+Not rated (see §2.8). Machine screening/extraction pending human
+verification, 16 unretrieved reports, incomplete searching (ACM unsearched;
+OpenAlex/DBLP rerun pending), deferred registration, three health studies
+and the absence of any pooled estimate would place any applied claim at very
+low certainty.
 
 ## 4. Discussion
 
-### 4.1 Summary of pilot evidence
+### 4.1 Summary of formal-v1 evidence
 
-This pilot successfully exercised the review pipeline and, in doing so,
-demonstrated why its own headline numbers must not be used. Five poolable
-effects yield pooled correlations of 0.84–0.90 depending on dependency
-handling, but with I² ≈ 98%, prediction intervals covering most of the
-correlation range, and a composition — four calibrated effects and one
-persona effect, one health study and two non-health studies — that does not
-match the questions practitioners ask. The prespecified sensitivities are the
-result: persona-only accuracy cannot be pooled (k = 1, non-health); health
-accuracy cannot be pooled (k = 1 study, calibrated); and within that single
-health study, accuracy fell from *r* = 0.83–0.84 to *r* = 0.53 when
-advertisements were presented text-only rather than text+image. Accuracy in
-this literature, as far as the pilot can see, is a property of a
-method × domain × modality × subgroup combination, not of "LLM simulation"
-in general.
+Formal-v1 replaced the pilot's convenience set with 33 included studies and
+99 extracted effect rows — and, in doing so, removed the basis for the
+pilot's headline pooled correlations. Only two studies report Fisher-z-ready
+correlations, one calibrated/health (Sheeran) and one persona/non-health
+(Wang & Zhu, nine scenario cells, alignment partly built in), so no pooled,
+subgroup or moderator estimate is defensible. What the 33 studies do show,
+consistently, is a pattern: simulated effects usually point in the human
+direction, frequently exaggerate human magnitudes (up to approximately
+fivefold in one both-arm comparison), and replicate interaction effects far
+less often (27–46%) than main effects (up to 73–76% in the largest
+programmes, 0% under a standard consumer silicon-sampling prompt). Health
+communication remains thin (3/33 studies) and, for correlation accuracy,
+rests on a single calibrated study whose accuracy fell from *r*=0.83–0.84 to
+0.53 when advertisements were presented text-only. Accuracy in this
+literature is a property of a method × domain × modality × subgroup
+combination, not of "LLM simulation" in general.
 
 ### 4.2 Interpretation in context
 
-Three patterns from the wider extracted set (including non-poolable effects)
-qualify any optimism from the pooled values. First, **averaging over many
-outcomes deflates accuracy**: Peng et al.'s average *r* = 0.197 across 164
-outcomes in 19 preregistered studies is incompatible with a general
-*r* ≈ 0.85 expectation and suggests headline effects are selected from
-favourable tasks, models or conditions. Second, **whole-sample accuracy
-masks subgroup failure**: Argyle et al.'s tetrachoric *r* = 0.90–0.94
-coexists with pure-independent *r* = 0.31/0.41/0.02, and Bhattacharyya et
-al.'s young-adult *r* ≈ 0.70 with older-age *r* = 0.22–0.25. For health
-communication — where the audiences of greatest concern (adolescents, older
-adults, minority or politically distinct groups) are exactly those a
-simulation must not misrepresent — subgroup gaps are a primary safety
-outcome, not a secondary curiosity. Third, **correlation is not
-calibration**: the sole poolable persona study is flagged for systematic
-effect-size overestimation despite *r* = 0.85, and no pooled effect carried
-extractable calibration slope or mean bias. Simulated rankings may be useful
-for triage while simulated effect magnitudes remain untrustworthy for
-decisions. The formal review's secondary outcomes (calibration, bias,
-effect-size ratio, direction agreement, subgroup gap) are therefore as
-important as the primary correlation.
+Three patterns qualify any optimism from high individual correlations.
+First, **correlation-reporting studies are a selected minority**: 31 of 33
+included studies report accuracy in other metrics, and those metrics
+(replication rates, both-arm magnitudes, occasional reversals) are less
+favourable than *r*≈0.8 headlines. Second, **direction is not magnitude**:
+simulated effects that replicate sign while inflating size severalfold may
+support ranking/triage but cannot estimate population effects, and
+interaction effects — often the quantities message designers actually need
+(which message works for whom) — replicate worst. Third, **calibrated
+prediction is not persona simulation**: the only health correlation evidence
+comes from seeding a model with human ratings and predicting held-out items,
+whereas persona/agent studies dominate the included set (25/33) without
+contributing poolable health correlations. Conflating the two methods
+overstates what persona role-play has demonstrated for health-message
+pretesting.
 
 ### 4.3 Implications for heated-tobacco message pretesting and the planned Kyoto-linked project
 
 The motivating application — using LLM simulation to anticipate Taiwanese
 adolescents' and adults' responses to heated-tobacco health messages, in the
 context of a planned Kyoto University Language Media Processing Lab-linked
-project — should be designed around what this pilot actually shows:
+project — should be designed around what formal-v1 actually shows:
 
 1. **Do not cite Sheeran *r* = 0.84 as persona-simulation evidence.** It is
    calibrated prediction: GPT-4 seeded with a few human PME ratings, with
@@ -523,8 +526,8 @@ project — should be designed around what this pilot actually shows:
    messages, predict held-out messages, and report accuracy on the held-out
    set — rather than asking unseeded personas to impersonate adolescents.
 2. **Human validation is the study, not an optional check.** Given health
-   k = 1 (calibrated) and persona health PME k = 0 in the poolable pilot
-   set, any Taiwan heated-tobacco application is itself a validation study
+   correlation evidence k = 1 (calibrated) and persona health PME k = 0 in
+   the Fisher-z-ready formal-v1 set, any Taiwan heated-tobacco application is itself a validation study
    requiring a human PME benchmark, prespecified accuracy thresholds, and
    calibration/bias reporting before simulated rankings inform message
    selection. Simulated respondents must not replace human pretesting with
@@ -543,8 +546,9 @@ project — should be designed around what this pilot actually shows:
 5. **Value of the Kyoto placement, judged by this evidence gap, lies in
    validation methodology** — calibration design, persona/agent evaluation,
    subgroup fairness analysis and NLP methods training — rather than in
-   access to a simulation technique that could be run anywhere. The pilot
-   meta-analysis itself (search, extraction, Fisher-z synthesis) was
+   access to a simulation technique that could be run anywhere. This
+   meta-analysis itself (search, machine screening/extraction, synthesis
+   assessment) was
    completed without specialist infrastructure; what it cannot supply is
    the human benchmark data and methodological supervision a credible
    validation study needs. A small adult pilot with human PME ratings,
@@ -553,41 +557,46 @@ project — should be designed around what this pilot actually shows:
 
 ### 4.4 Limitations
 
-Pilot limitations are extensive and stated here so they cannot be detached
-from the results: (1) formal search incomplete — five databases unsearched,
-preprints targeted only, no backward citation, PubMed counts unreconciled;
-the 30-record pilot set is a convenience sample and selection bias is
-unquantifiable. (2) Screening, extraction and risk-of-bias assessment were
-single-agent dual-role simulations without full texts; every decision and
-value requires human verification, and *r* type (Dillion, Ashokkumar),
-paired-unit *n* (Bhattacharyya, Argyle, Cho & Lee), per-outcome data (Peng)
-and version-specific effects (Ashokkumar Nature vs working paper) remain
-unverified. (3) Ten of 17 included studies contributed no extractable effect;
-their results could materially lower (or raise) pooled accuracy.
-(4) The primary pool violates independence (dependent Sheeran effects) and
-the planned three-level/cluster-robust model was not fitted; intervals are
-optimistic. (5) k = 3 studies makes τ², Hartung–Knapp intervals and
-prediction intervals unstable — correctly wide, but not informative.
-(6) English/Chinese language restriction and the E4 eligibility borderline
-may exclude relevant validation designs; Chinese-language database coverage
-is not yet operationalised in the search. (7) No calibration, bias,
-direction-agreement or subgroup-gap synthesis was possible from pilot
-extraction. (8) Registration is deferred, so prespecification rests on dated
-protocol files rather than a public timestamp. None of these limitations is
-remediable by re-analysis; they require completing the review.
+Formal-v1 limitations are extensive and stated here so they cannot be
+detached from the results: (1) **Machine screening and extraction.** Full-text
+screening was a single AI pass (8 batches) and extraction a single machine
+pass with locators — not independent dual human screening/extraction and not
+person+machine dual screening. The review lead's calibration check (50
+title/abstract excludes plus include/maybe verification) and human
+verification of extracted values are outstanding and may change counts and
+effects. (2) **Incomplete retrieval and searching.** Sixteen of 89 reports
+were not retrieved (4 awaiting institutional access, potentially pivotal for
+pooling; 12 mostly preprint-only, several possibly eligible from abstracts);
+ACM Digital Library was not searched and the OpenAlex/DBLP supplementary
+rerun is pending, so PRISMA totals are provisional. (3) **No poolable
+evidence base.** Only 5 Fisher-z-ready effects from 2 studies, with dependent
+pairs, preclude pooling and all subgroup/moderator tests; narrative synthesis
+of heterogeneous accuracy metrics cannot substitute for a prespecified
+quantitative synthesis of non-correlation outcomes. (4) **Risk of bias not
+yet assessed** for the 33 included studies. (5) **Health evidence is sparse**
+(3/33 studies; one correlation study, calibrated), limiting directness for
+health-communication and heated-tobacco applications. (6) English/Chinese
+language restriction and the E4 eligibility borderline (24 full-text
+exclusions) may exclude relevant validation designs. (7) Registration is
+deferred, so prespecification rests on dated protocol files rather than a
+public timestamp. None of these limitations is remediable by re-analysis of
+the current files; they require retrieval, human verification and completion
+of the review.
 
 ### 4.5 Conclusions
 
-LLM calibrated prediction can rank health messages impressively under
-favourable conditions, and one large persona study reports high correlation
-with experimental effects — but this pilot finds no poolable evidence base
-yet for persona-simulation accuracy in health communication, extreme
-heterogeneity across the few poolable effects, and multiple lower-accuracy
-signals excluded from pooling by reporting format rather than by relevance.
-The formal review — completed search, registered protocol, human dual
-screening/extraction with full texts, per-outcome and subgroup data, and
-dependency-aware synthesis with calibration outcomes — is required before
-any pooled accuracy claim, and before LLM simulation is used to pretest
+Across 33 included studies, LLM simulation of human responses to persuasive
+messages and experimental manipulations often replicates effect direction,
+frequently exaggerates effect magnitude, and replicates interaction effects
+poorly — but formal-v1 finds **no defensible pooled correlation** for persona
+simulation, calibrated prediction or health communication, because only two
+studies report Fisher-z-ready correlations and each prespecified contrast
+rests on one of them. The single health correlation study is calibrated
+prediction, not persona role-play. Retrieval of the 16 missing reports,
+human calibration/verification, completion of the remaining searches,
+registration, dual human risk-of-bias assessment and a prespecified
+synthesis for non-correlation accuracy metrics are required before any
+pooled accuracy claim, and before LLM simulation is used to pretest
 heated-tobacco or other health messages beyond hypothesis generation and
 triage for human testing.
 
@@ -596,87 +605,79 @@ triage for human testing.
 **Registration:** deferred (20 December 2026); OSF recommended, not yet
 submitted. No registration number exists; none should be cited.
 **Protocol:** `01_protocol/` and `06_analysis/analysis-plan.md` v0.1 in the
-project repository; deviations logged in the analysis plan (§11) and §2.7
-above. **Funding:** none recorded for this pilot draft; to be completed by
-the review lead. **Competing interests:** none recorded; to be completed by
-the review lead. **Data and code availability:** pilot extraction
-(`05_extraction/effects.csv`), screening files (`03_screening/`), search logs
-(`02_search/round-01/`), analysis code (`06_analysis/analysis.py`) and outputs
-(`forest_data.csv`, `pooled_summary.csv`, `results.md`) are retained in the
-project directory; public archiving to accompany registration.
-**Author contributions:** to be completed by the human review team; AI
-contributions are disclosed below and do not constitute authorship.
+project repository; deviations (machine screening/extraction, no pooling)
+are logged in §2.3–§2.7 above. **Funding:** none recorded for this draft; to
+be completed by the review lead. **Competing interests:** none recorded; to
+be completed by the review lead. **Data and code availability:** formal-v1
+screening report and decisions (`03_screening/formal-v1/ft-screening/`),
+extraction (`05_extraction/formal-v1/extraction.csv`, 99 rows), analysis
+assessment (`06_analysis/formal-v1/results.md`,
+`fisher-z-ready-effects.csv`) and search logs are retained in the project
+directory; pilot files are retained separately and superseded. Public
+archiving to accompany registration. **Author contributions:** to be
+completed by the human review team; AI contributions are disclosed below and
+do not constitute authorship.
 
 ### AI use disclosure (RAISE principles)
 
 Consistent with RAISE (Responsible AI in Evidence Synthesis) guidance, AI use
-in this pilot is disclosed by stage, with human accountability retained by
-the review lead. An AI assistant (Muse) was used to: draft the protocol,
-eligibility criteria, search plan and analysis plan; execute PubMed API and
-targeted web/preprint searching; perform screening, extraction and
-risk-of-bias assessment as an explicitly labelled **single-agent dual-role
-simulation** (not independent human dual review); write and run the Fisher-z
-meta-analysis code; and draft this manuscript, including the heated-tobacco/
-Kyoto implications section, from the project files. AI outputs were treated
-as drafts requiring human verification: no AI screening decision, extracted
-value, risk-of-bias judgement or pooled estimate in this pilot has been
-verified against full texts by a human, and the manuscript is labelled
-PILOT DRAFT — NOT FOR SUBMISSION OR CITATION for that reason. No AI system
-is an author; responsibility for the formal review's methods, data and
-conclusions rests with the human review team. For the formal review, AI use
-(if any) in screening/extraction must be prespecified in the registered
-protocol, validated against human decisions on a calibration set, logged
-with tool/version/prompts, and reported per RAISE items; the present
-simulation does not meet that standard and is reported only as a pilot of
-forms and pipeline. Project files (search logs, reviewer/extractor CSVs,
-discrepancy log, analysis code) constitute the audit trail for this pilot.
+is disclosed by stage, with human accountability retained by the review lead.
+An AI assistant (Muse) was used to: draft the protocol, eligibility
+criteria, search plan and analysis plan; execute API and targeted
+web/preprint searching and merge manual institutional exports supplied by the
+review lead; perform full-text screening as a **single machine pass in 8
+parallel batches** and extraction as a **single machine pass with mandatory
+locators** (explicitly not independent dual human screening/extraction and
+not person+machine dual screening); assess Fisher-z poolability and decide
+against pooling; and draft/update this manuscript from the project files.
+AI outputs are drafts requiring human verification: the calibration check
+and verification of screening decisions and extracted values are outstanding,
+risk of bias has not been assessed for the 33 included studies, and the
+manuscript is labelled FORMAL-V1 DRAFT — MACHINE-SCREENED, PROVISIONAL, NOT
+FOR SUBMISSION OR CITATION for those reasons. No AI system is an author;
+responsibility for the review's methods, data and conclusions rests with the
+human review team. For the final review, AI use in screening/extraction must
+be prespecified in the registered protocol, validated against human decisions
+on a calibration set, logged with tool/version/prompts, and reported per
+RAISE items. Project files (search logs, screening decisions, extraction
+table with locators, analysis assessment) constitute the audit trail.
 
 ### PRISMA 2020 reporting note
 
 Title, structured abstract, rationale, objectives, eligibility, information
 sources, search strategy, selection, data collection, data items, risk of
 bias, effect measures, synthesis methods, certainty approach, selection
-results, characteristics, risk-of-bias results, individual and synthesis
-results, sensitivity analyses, reporting-bias assessment, certainty,
-discussion, limitations, conclusions, registration, protocol, funding,
-competing interests and data/code availability are reported in the sections
-above. Items that cannot be completed in a pilot — full search strategies
-for unsearched databases, PRISMA flow diagram from the formal search,
-excluded full-text list with reasons, formal certainty rating, and
-registration number — are explicitly flagged as pending rather than omitted
-silently, and must be completed for the formal report.
+results (full-text segment), characteristics, individual results, synthesis
+assessment, reporting-bias assessment, certainty, discussion, limitations,
+conclusions, registration, protocol, funding, competing interests and
+data/code availability are reported above. Items that cannot yet be completed
+— final upstream PRISMA counts and flow diagram, excluded full-text list
+finalised after human calibration, risk-of-bias results for the 33 studies,
+formal certainty rating, complete verified reference list and registration
+number — are explicitly flagged as pending rather than omitted silently.
 
-## References (pilot — as recorded in project files; verify at full-text stage)
+## References (formal-v1 — key reports cited in text; full list to be verified)
 
-Included studies with extracted effects:
-Sheeran et al. 2024, *JAMA Pediatrics*, DOI 10.1001/jamapediatrics.2024.0274;
-Dillion et al. 2023, *Trends in Cognitive Sciences* 27(7);
-Ashokkumar et al. 2026 / Hewitt et al. working paper, DOI 10.1038/s41586-026-10742-x;
-Bhattacharyya et al. 2026, ICLR 2026 proceedings;
-Argyle et al. 2023, DOI 10.1017/pan.2023.2;
-Peng et al. 2025, arXiv:2509.19088;
-Cho & Lee 2026, SSRN abstract 7212319.
-
-Other included studies (no extractable *r* in source checked):
-Han et al. 2026, arXiv:2602.19403; Xu et al. 2026, DOI 10.1038/s44482-026-00026-6;
-Khaokaew et al. 2025, arXiv:2504.08260; Wang et al. 2026 (manuscript PDF as
-recorded); Aher et al. 2023, ICML 2023 PMLR 202; Cui et al. 2025, PMID 40634686;
-Park et al. 2024, arXiv:2411.10109; Toubia et al. 2025, arXiv:2505.17479;
-Maier et al. 2025, arXiv:2510.08338; Brand et al. 2023, rev. 2026,
-DOI 10.2139/ssrn.4395751.
-
+Sheeran et al. 2024, *JAMA Pediatrics*, DOI 10.1001/jamapediatrics.2024.0274
+(calibrated prediction, vaping-prevention messages). Wang & Zhu 2026,
+persona simulation of public-service scenarios (as recorded in
+`05_extraction/formal-v1/extraction.csv`, record M2038). Das et al.,
+COVID-19 public-messaging conjoint (record M1987). Wadi & Ma, choice-trained
+models including vaccine/food-label datasets (record SUPP0025). Excluded
+reports cited for transparency: VirTLab chapter, *Adaptive Instructional
+Systems* proceedings, DOI 10.1007/978-3-031-92970-0_20; Cognitive Biases and
+Artificial Intelligence, *NEJM AI*, DOI 10.1056/AIcs2400639 (abstract only).
 Methods: Page et al. PRISMA 2020 statement, *BMJ* 2021;372:n71.
-DerSimonian & Laird, *Controlled Clinical Trials* 1986;7:177–188.
-Hartung & Knapp, *Statistics in Medicine* 2001;20:3875–3889.
-Higgins, Thompson & Spiegelhalter, *Journal of the Royal Statistical Society
-A* 2009;172:137–159 (prediction intervals).
-Full bibliographic details for included studies to be verified against full
-texts in the formal review; no reference details beyond project records are
-asserted here.
+Full bibliographic details for all 33 included studies are in the extraction
+file and must be verified against full texts before a final reference list is
+asserted; no reference details beyond project records are claimed here.
 
 ---
 
-*End of pilot draft. Next steps: manual database exports; reconcile PubMed
-counts; lock and register protocol (OSF); human dual screening calibration
-(E4); full-text retrieval; human dual extraction and risk-of-bias assessment;
-per-outcome/subgroup data; three-level/cluster-robust formal analysis.*
+*End of formal-v1 draft. Next steps: retrieve the 16 missing reports
+(institutional access for 4); human calibration check and verification of
+screening/extraction; OpenAlex/DBLP supplementary rerun and ACM search;
+lock and register protocol (OSF); dual human risk-of-bias assessment;
+prespecified synthesis for non-correlation accuracy metrics; re-assess
+pooling only if ≥3 independent Fisher-z-ready studies become available.*
+
