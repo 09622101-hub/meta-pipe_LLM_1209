@@ -362,6 +362,21 @@ PRISMA full-text segment (machine-screened; **provisional, not final**):
 | Reports excluded | 40 |
 | **Studies included** | **33** (24 formal-v1 + 9 supplementary) |
 
+![PRISMA 2020 flow diagram (formal-v1, provisional)](figures/prisma-2020-flow.svg)
+
+**Figure 1.** PRISMA 2020 flow diagram (formal-v1, provisional,
+machine-screened; 20 December 2026). Formal database records: Embase
+188, Scopus 2,732, Web of Science 705 and PsycINFO 18 (3,643 manual
+exports), deduplicated to 2,836, plus 21 PubMed-only records = 2,857
+screened, 2,796 excluded at title/abstract, 61 sought. Supplementary
+searching/backward citation contributed 2,864 new records screened,
+2,836 excluded and 28 sought. Combined: 5,721 screened, 89 sought, 16
+not retrieved, 73 assessed, 40 excluded (E4 24, E5 7, E2 5, E3 2, E1 2)
+and 33 included. Counts are provisional pending human calibration,
+retrieval of the 16 missing reports, ACM Digital Library searching and
+the OpenAlex/DBLP supplementary rerun. PNG and PDF versions:
+`figures/prisma-2020-flow.png`, `figures/prisma-2020-flow.pdf`.
+
 Exclusions by code: E4 no persuasion/experimental-effect outcome 24; E5 not
 an empirical primary study 7 (including the *Adaptive Instructional Systems*
 proceedings chapter, VirTLab, DOI 10.1007/978-3-031-92970-0_20, excluded as a
@@ -651,7 +666,8 @@ results (full-text segment), characteristics, individual results, synthesis
 assessment, reporting-bias assessment, certainty, discussion, limitations,
 conclusions, registration, protocol, funding, competing interests and
 data/code availability are reported above. Items that cannot yet be completed
-— final upstream PRISMA counts and flow diagram, excluded full-text list
+— final upstream PRISMA counts (a provisional flow diagram is
+included as Figure 1), excluded full-text list
 finalised after human calibration, risk-of-bias results for the 33 studies,
 formal certainty rating, complete verified reference list and registration
 number — are explicitly flagged as pending rather than omitted silently.
