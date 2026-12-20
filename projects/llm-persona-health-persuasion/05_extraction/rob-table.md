@@ -1,39 +1,57 @@
-# RoB Table (pilot, adapted QUADAS-like tool per rob-form.md) — SIMULATION
-Date: 2026-12-20 · Assessed from web-candidates.md source-checked info only;
-most signalling items are Unclear without full text. Human dual assessment
-required. Judgements: Low / Some concerns / High. No summary score.
+# RoB Table — formal-v1, 36 included studies (adapted QUADAS-like tool per rob-form.md)
 
-| Study | D1 Human benchmark | D2 Model/version | D3 Prompt/persona | D4 Sampling/runs | D5 Outcome/analysis | D6 Flow/timing | Overall | Applicability |
-|---|---|---|---|---|---|---|---|---|
-| Sheeran et al. 2024 | Low | Some concerns | Low | Some concerns | Low | Low | **Some concerns** | Low concern (health) |
-| Bhattacharyya et al. 2026 | Some concerns | Some concerns | Some concerns | Some concerns | High | Some concerns | **High** | High concern (non-health) |
-| Argyle et al. 2023 | Some concerns | Some concerns | Some concerns | Some concerns | High | Some concerns | **High** | High concern (non-health) |
-| Dillion et al. 2023 | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern (non-health) |
-| Ashokkumar et al. 2026 / Hewitt WP | Low | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern (non-health) |
-| Peng et al. 2025 | Low | Some concerns | Some concerns | Some concerns | Some concerns | Low | **Some concerns** | High concern (non-health) |
-| Cho & Lee 2026 | Some concerns | Some concerns | Low | Some concerns | High | Some concerns | **High** | High concern (non-health) |
+**Date:** 2026-12-20 · **Assessor:** machine (AI) first assessment, 3 batches ·
+**Status: pending human verification** — not dual human assessment; signalling
+support (paraphrase + locator) in `formal-v1/rob-assessments.csv`.
+Judgements: Low risk / Some concerns / High risk. No summary score.
+Applicability judged for the health-communication question (Low concern =
+health domain; High concern = non-health, not a quality judgement).
 
-## Rationale (pilot, source-checked info only)
-- **Sheeran:** same messages/ads, seeded items excluded from evaluated set
-  (38/46, 202/220) so no calibration leakage (D3 Low); GPT-4.0 named but
-  snapshot/temperature/prompt verbatim Unclear (D2/D4 Some); CIs reported (D5 Low).
-- **Bhattacharyya:** subgroup r reported (0.71/0.69 young vs 0.22–0.25 older)
-  but paired-unit n NR in source checked and headline is the maximum subgroup
-  r (D5 High for selective/max reporting risk).
-- **Argyle:** tetrachoric whole-sample r 0.90–0.94 coexists with pure-
-  independent subgroup r 0.31/0.41/0.02; headline masks subgroup failure (D5
-  High); GPT-3 era model, version details Unclear here.
-- **Dillion:** calibrated on 16 scenarios, r=0.95 over 464; authors call it
-  "just one anecdote", opinion-article format; contamination (published moral
-  scenarios in training data) Unclear (D1 Some).
-- **Ashokkumar/Hewitt:** preregistered nationally representative experiments
-  (D1 Low); version discrepancy Nature (469 effects, r NR in abstract) vs WP
-  (476, r=0.85) and systematic effect-size overestimation must be carried into
-  analysis (D5/D6 Some).
-- **Peng:** 19 preregistered studies, same-human benchmark (D1/D6 Low);
-  average r=0.197 across 164 outcomes needs per-outcome data (D5 Some).
-- **Cho & Lee:** persona ladder + prespecified 0.80 threshold (D3 Low), but
-  extracted r=0.72 is the best of 21 cells, all below composite criterion
-  (D5 High for best-cell selection).
-- Applicability High concern for non-health studies reflects the health-
-  communication subgroup question only, not study quality.
+**Overall:** Low risk 0 · Some concerns 12 · High risk 24 (n=36)
+
+| ID | Study | D1 Human benchmark | D2 Model/version | D3 Prompt/persona | D4 Sampling/runs | D5 Outcome/analysis | D6 Flow/timing | Overall | Applicability (health) |
+|---|---|---|---|---|---|---|---|---|---|
+| M0061 | Unal Eyi & Zhuang | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern |
+| SUPP0019 | Bojic et al. | Low risk | Some concerns | Some concerns | Some concerns | Some concerns | Low risk | **Some concerns** | High concern |
+| M0885 | Ozpinar & Ozpinar 2026 | Some concerns | Some concerns | Some concerns | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| M1845 | Doudkin et al. | Some concerns | High risk | Some concerns | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| SUPP0005 | Aher et al. | High risk | Some concerns | Some concerns | Some concerns | Some concerns | High risk | **High risk** | High concern |
+| SUPP0020 | Chen et al. | High risk | Some concerns | Some concerns | Some concerns | Some concerns | High risk | **High risk** | High concern |
+| M0370 | Chen et al. | High risk | Some concerns | Some concerns | Some concerns | Some concerns | High risk | **High risk** | High concern |
+| M0949 | Donkers & Ziegler | Some concerns | High risk | High risk | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M1639 | Bickley et al. | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M0992 | Lu et al. | High risk | Some concerns | Some concerns | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| M1689 | Han et al. | High risk | High risk | Some concerns | Some concerns | Some concerns | High risk | **High risk** | High concern |
+| M1952 | Shapira et al. | Some concerns | Some concerns | Some concerns | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| M2184 | Xuan et al. | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern |
+| SUPP0022 | Chen et al. | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M1236 | M1236 algorithm aversion | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M0996 | Cherep et al. 2026 | Some concerns | Some concerns | Some concerns | Some concerns | Low risk | Some concerns | **Some concerns** | High concern |
+| M1987 | Das et al. 2025 | Some concerns | High risk | Some concerns | Some concerns | High risk | Some concerns | **High risk** | Low concern |
+| SUPP0009 | Cui et al. 2024 preprint | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| SUPP0002 | Sheeran et al. 2024 | Low risk | Some concerns | Some concerns | Some concerns | Some concerns | Low risk | **Some concerns** | Low concern |
+| M0720 | Rieger & Roesler | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M2009 | Yoo et al. | High risk | Some concerns | High risk | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| PUB018 | Yeykelis et al. | Some concerns | Low risk | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern |
+| SUPP0015 | Kolluri et al. | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Low risk | **Some concerns** | High concern |
+| SUPP0025 | Wadi & Ma | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | Low concern |
+| M0764 | Pilli & Nallur 2026 | Low risk | Some concerns | Some concerns | Some concerns | Some concerns | Low risk | **Some concerns** | High concern |
+| M1798 | Sreedhar et al. 2025 | High risk | Some concerns | Some concerns | High risk | High risk | Some concerns | **High risk** | High concern |
+| M2038 | Wang & Zhu 2026 | Some concerns | Some concerns | High risk | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| M2675 | Filippas et al. 2024 | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| PUB019 | Wali & Tayyab 2026 | Some concerns | Low risk | Some concerns | Some concerns | Low risk | Some concerns | **Some concerns** | High concern |
+| SUPP0016 | Polachek et al. 2024 | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| M0828 | Donkers & Ziegler 2026 | Some concerns | Some concerns | High risk | Some concerns | Some concerns | Low risk | **High risk** | High concern |
+| M1123 | Zhang et al. 2026 (AEM) | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **Some concerns** | High concern |
+| M1817 | Alekseenko et al. 2025 | High risk | Some concerns | Some concerns | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+| SUPP0003 | Ashokkumar et al. 2026 | Low risk | Some concerns | Some concerns | Some concerns | Low risk | Low risk | **Some concerns** | High concern |
+| SUPP0026 | Xiong et al. 2025 | High risk | Some concerns | Some concerns | Some concerns | High risk | Some concerns | **High risk** | High concern |
+| SUPP0004 | Zhang et al. 2026 operations | Some concerns | Some concerns | High risk | Some concerns | Some concerns | Some concerns | **High risk** | High concern |
+
+## Rationale / support
+Per-study domain rationale with locators: `formal-v1/rob-assessments.csv`
+(column `rationale_support_locators`). Recurring drivers: D1 contamination of
+published benchmarks without held-out stimuli; D2 missing model snapshot/
+temperature; D3 prompt verbatim/preregistration unclear; D4 run-to-run
+variability and refusals unreported; D5 selective/best-cell reporting and
+correlation without paired-unit n or CI. No study was Low risk overall.
